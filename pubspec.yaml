@@ -35,6 +35,7 @@ dependencies:
 
   # Icons
   flutter_svg: ^2.0.10
+  permission_handler: ^12.0.1
 
 dev_dependencies:
   flutter_test:

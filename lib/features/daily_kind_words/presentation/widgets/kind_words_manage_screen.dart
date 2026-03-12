@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:miu/core/theme/app_colors.dart';
-import 'package:miu/core/theme/app_text_styles.dart';
+import 'package:miu/core/theme/miu_theme.dart';
+import 'package:miu/core/extensions/context_ext.dart';
 import 'package:miu/features/daily_kind_words/models/kind_word.dart';
 import 'package:miu/features/daily_kind_words/models/kind_word_category.dart';
 import 'package:miu/features/daily_kind_words/providers/kind_words_provider.dart';
@@ -33,7 +33,7 @@ class _KindWordsManageScreenState extends ConsumerState<KindWordsManageScreen> {
     final newWord = KindWord.create(
       id: const Uuid().v4(),
       text: _addCtrl.text.trim(),
-      category: KindWordCategory.validation, // Default ke validasi
+      category: KindWordCategory.validation,
       isDefault: false,
       createdAt: DateTime.now(),
     );
@@ -50,14 +50,15 @@ class _KindWordsManageScreenState extends ConsumerState<KindWordsManageScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final theme = MiuTheme.of(context);
     final customWordsAsync = ref.watch(customKindWordsProvider);
 
     return Scaffold(
-      backgroundColor: AppColors.cream,
+      backgroundColor: theme.background,
       appBar: AppBar(
         leading: BackButtonWidget(onTap: () => context.pop()),
         leadingWidth: 100,
-        title: const Text('My Kind Words'),
+        title: Text(context.l10n.kindWordsManageTitle),
       ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(24),
@@ -65,8 +66,8 @@ class _KindWordsManageScreenState extends ConsumerState<KindWordsManageScreen> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              'Tambah Kata Baru',
-              style: AppTextStyles.labelBold.copyWith(fontSize: 16),
+              context.l10n.kindWordsAddTitle,
+              style: theme.labelBold.copyWith(fontSize: 16),
             ),
             const SizedBox(height: 12),
             Row(
@@ -74,9 +75,9 @@ class _KindWordsManageScreenState extends ConsumerState<KindWordsManageScreen> {
                 Expanded(
                   child: TextField(
                     controller: _addCtrl,
-                    style: AppTextStyles.bodyLarge,
-                    decoration: const InputDecoration(
-                      hintText: 'Tambahkan kalimat penguatmu...',
+                    style: theme.bodyLarge,
+                    decoration: InputDecoration(
+                      hintText: context.l10n.kindWordsAddHint,
                     ),
                   ),
                 ),
@@ -85,24 +86,22 @@ class _KindWordsManageScreenState extends ConsumerState<KindWordsManageScreen> {
                   onPressed: _addWord,
                   icon: const Icon(Icons.add_rounded),
                   style: IconButton.styleFrom(
-                    backgroundColor: AppColors.coral,
-                    foregroundColor: AppColors.warmWhite,
+                    backgroundColor: theme.primary,
+                    foregroundColor: theme.surface,
                   ),
                 ),
               ],
             ),
             const SizedBox(height: 48),
             Text(
-              'Kata Buatanmu',
-              style: AppTextStyles.labelBold.copyWith(fontSize: 16),
+              context.l10n.kindWordsCustomTitle,
+              style: theme.labelBold.copyWith(fontSize: 16),
             ),
             const SizedBox(height: 16),
             customWordsAsync.when(
               data: (words) {
                 if (words.isEmpty) {
-                  return const Text(
-                    'Belum ada kata custom. Miu akan pakai kata bawaan.',
-                  );
+                  return Text(context.l10n.kindWordsEmptyCustom);
                 }
                 return ListView.builder(
                   shrinkWrap: true,
@@ -112,11 +111,11 @@ class _KindWordsManageScreenState extends ConsumerState<KindWordsManageScreen> {
                     final word = words[index];
                     return ListTile(
                       contentPadding: EdgeInsets.zero,
-                      title: Text(word.text, style: AppTextStyles.bodyLarge),
+                      title: Text(word.text, style: theme.bodyLarge),
                       trailing: IconButton(
-                        icon: const Icon(
+                        icon: Icon(
                           Icons.delete_outline,
-                          color: AppColors.warmRed,
+                          color: theme.primaryDark,
                         ),
                         onPressed: () => _deleteWord(word.id),
                       ),
@@ -125,10 +124,8 @@ class _KindWordsManageScreenState extends ConsumerState<KindWordsManageScreen> {
                 );
               },
               loading: () => const CircularProgressIndicator(),
-              error: (_, __) => const Text('Error'),
+              error: (err, stack) => const Text('Error'),
             ),
-            // Note: Notifikasi local belum di-wire karena butuh setup AndroidManifest dsb,
-            // untuk saat ini fitur CRUD dan daily rotation via logic repo berjalan.
           ],
         ),
       ),

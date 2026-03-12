@@ -2,8 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:miu/core/extensions/context_ext.dart';
-import 'package:miu/core/theme/app_colors.dart';
-import 'package:miu/core/theme/app_text_styles.dart';
+import 'package:miu/core/theme/miu_theme.dart';
 import 'package:miu/core/constants/app_constants.dart';
 import 'package:miu/features/grounding_bridge/providers/grounding_provider.dart';
 import 'package:miu/shared/widgets/miu_button.dart';
@@ -82,8 +81,10 @@ class _Step2FactScreenState extends ConsumerState<Step2FactScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final theme = MiuTheme.of(context);
+
     return Scaffold(
-      backgroundColor: AppColors.cream,
+      backgroundColor: theme.background,
       body: SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 10),
@@ -103,16 +104,16 @@ class _Step2FactScreenState extends ConsumerState<Step2FactScreen> {
                 ),
                 child: Text(
                   context.l10n.step2Badge,
-                  style: AppTextStyles.caption.copyWith(
+                  style: theme.caption.copyWith(
                     fontWeight: FontWeight.w600,
-                    color: AppColors.coral,
+                    color: theme.primary,
                   ),
                 ),
               ),
               const SizedBox(height: 20),
-              Text(context.l10n.step2Title, style: AppTextStyles.displayMedium),
+              Text(context.l10n.step2Title, style: theme.displayMedium),
               const SizedBox(height: 8),
-              Text(context.l10n.step2Subtitle, style: AppTextStyles.bodySmall),
+              Text(context.l10n.step2Subtitle, style: theme.bodySmall),
               const SizedBox(height: 24),
               MiuTextField(
                 controller: _controller,
@@ -122,7 +123,7 @@ class _Step2FactScreenState extends ConsumerState<Step2FactScreen> {
               const SizedBox(height: 32),
               Text(
                 context.l10n.step2TagLabel,
-                style: AppTextStyles.labelBold.copyWith(fontSize: 14),
+                style: theme.labelBold.copyWith(fontSize: 14),
               ),
               const SizedBox(height: 16),
               Wrap(

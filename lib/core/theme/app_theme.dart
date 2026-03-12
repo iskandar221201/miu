@@ -1,25 +1,27 @@
 import 'package:flutter/material.dart';
-import 'app_colors.dart';
+import 'package:miu/core/theme/app_theme_mode.dart';
+import 'miu_theme.dart';
 
-/// ThemeData konfigurasi Miu.
+/// Builds a MaterialApp ThemeData from the active MiuTheme.
 class AppTheme {
   AppTheme._();
 
-  static ThemeData get light {
+  /// Buat ThemeData dinamis berdasarkan MiuTheme aktif.
+  static ThemeData fromMiuTheme(MiuTheme theme) {
     return ThemeData(
       useMaterial3: true,
       fontFamily: 'Quicksand',
-      scaffoldBackgroundColor: AppColors.cream,
+      scaffoldBackgroundColor: theme.background,
       colorScheme: ColorScheme.fromSeed(
-        seedColor: AppColors.coral,
-        surface: AppColors.cream,
-        onSurface: AppColors.ink,
-        primary: AppColors.coral,
-        onPrimary: AppColors.warmWhite,
-        secondary: AppColors.rose,
-        onSecondary: AppColors.warmWhite,
+        seedColor: theme.primary,
+        surface: theme.background,
+        onSurface: theme.textPrimary,
+        primary: theme.primary,
+        onPrimary: theme.surface,
+        secondary: theme.primaryLight,
+        onSecondary: theme.surface,
       ),
-      appBarTheme: const AppBarTheme(
+      appBarTheme: AppBarTheme(
         backgroundColor: Colors.transparent,
         elevation: 0,
         scrolledUnderElevation: 0,
@@ -28,16 +30,16 @@ class AppTheme {
           fontFamily: 'Nunito',
           fontWeight: FontWeight.w800,
           fontSize: 18,
-          color: AppColors.ink,
+          color: theme.textPrimary,
         ),
-        iconTheme: IconThemeData(color: AppColors.inkSoft),
+        iconTheme: IconThemeData(color: theme.textSecondary),
       ),
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
-          backgroundColor: AppColors.coral,
-          foregroundColor: AppColors.warmWhite,
+          backgroundColor: theme.primary,
+          foregroundColor: theme.surface,
           elevation: 4,
-          shadowColor: AppColors.coral.withValues(alpha: 0.3),
+          shadowColor: theme.primary.withValues(alpha: 0.3),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(999),
           ),
@@ -51,28 +53,32 @@ class AppTheme {
       ),
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
-        fillColor: AppColors.cream,
+        fillColor: theme.background,
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(24),
-          borderSide: const BorderSide(color: AppColors.peach, width: 2.5),
+          borderSide: BorderSide(color: theme.surfaceAlt, width: 2.5),
         ),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(24),
-          borderSide: const BorderSide(color: AppColors.peach, width: 2.5),
+          borderSide: BorderSide(color: theme.surfaceAlt, width: 2.5),
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(24),
-          borderSide: const BorderSide(color: AppColors.rose, width: 2.5),
+          borderSide: BorderSide(color: theme.primaryLight, width: 2.5),
         ),
-        hintStyle: const TextStyle(
+        hintStyle: TextStyle(
           fontFamily: 'Quicksand',
           fontWeight: FontWeight.w500,
           fontSize: 14,
-          color: AppColors.inkMuted,
+          color: theme.textMuted,
           fontStyle: FontStyle.italic,
         ),
         contentPadding: const EdgeInsets.all(18),
       ),
     );
   }
+
+  /// Legacy — tetap tersedia untuk backward compat.
+  static ThemeData get light =>
+      fromMiuTheme(MiuTheme.fromMode(AppThemeMode.feminine));
 }

@@ -110,7 +110,7 @@
   "journalTitle": "your journal 📖",
   "journalSubtitle": "all your stories are safely stored here",
   "journalSearchHint": "search entries...",
-  "journalEmptyState": "No entries yet.\nStart your first Grounding Bridge session 🌸",
+  "journalEmptyState": "It's quiet here.\nLet's write your first story today 🌸",
 
   "insightTitle": "your insights 📊",
   "insightSubtitle": "based on data you've entered yourself",
@@ -186,5 +186,60 @@
 
   "loadingDefault": "Miu is listening, hang on...",
   "errorDefault": "Oops, something went wrong. Please try again.",
-  "emptyDefault": "Nothing here yet."
+  "emptyDefault": "Nothing here yet.",
+
+  "themeNameFeminine": "Warm & Soft",
+  "themeNameNeutral": "Clean & Calm",
+  "themeDescFeminine": "Cozy, playful, full of warmth 🌸",
+  "themeDescNeutral": "Minimal, focused, no fuss.",
+
+  "step1SubtitleFeminine": "Just pour it all out, no need to be tidy 🤍",
+  "step1SubtitleNeutral": "Write what's on your mind. No filter needed.",
+  "step3CtaPrimaryFeminine": "Take a breath & save 🤍",
+  "step3CtaPrimaryNeutral": "Save entry",
+  "completionSubtitleFeminine": "You did something small but meaningful today 🤍",
+  "completionSubtitleNeutral": "Session complete. Good work.",
+  "loadingDefaultFeminine": "Miu is listening, hang on...",
+  "loadingDefaultNeutral": "Saving...",
+  "homeEmptyStateFeminine": "No entries today. That's okay — Miu is still here 🤍",
+  "homeEmptyStateNeutral": "No entries today.",
+
+  "onboardingWelcomeSubtitle": "A safe space for your busy mind 🤍",
+  "onboardingNextButton": "Continue →",
+  "onboardingThemeTitle": "Choose your style",
+  "onboardingThemeSubtitle": "Pick the vibe that feels right for you. You can change it anytime.",
+  "onboardingNameTitle": "What should we call you?",
+  "onboardingNameSubtitle": "Just a nickname, keep it simple.",
+  "onboardingFinishButton": "Let's go! ✨",
+
+  "kindWordsAddTitle": "Add New Word",
+  "kindWordsAddHint": "Add your own affirmation...",
+  "kindWordsCustomTitle": "Your Words",
+  "kindWordsEmptyCustom": "No custom words yet. Miu will use defaults.",
+  "kindWordsManageTitle": "Kind Words",
+
+  "homeGreetingTitle": "hi, {name} 🤍",
+  "@homeGreetingTitle": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "homeGreetingQuestion": "how was your day?",
+
+  "kw_v_01": "It's okay if all you did today was survive. That's enough. 🤍",
+  "kw_v_02": "Your feelings are valid. Don't rush to feel \"okay\" again.",
+  "kw_v_03": "Miu is here to listen. You don't have to be perfect to share.",
+  "kw_v_04": "Take a deep breath. The world can wait for you.",
+  "kw_v_05": "If today feels heavy, remember — Miu will never judge you.",
+  "kw_g_01": "One small step today is still progress. So proud of you!",
+  "kw_g_02": "Whatever you're thinking, remember you are bigger than your thoughts.",
+  "kw_g_03": "Feel the ground beneath your feet right now... you are safe here.",
+  "kw_g_04": "Not everything you think is a fact. Let's untangle it slowly.",
+  "kw_g_05": "Try to say one softer word to yourself today.",
+  "kw_w_01": "Hiii! So happy to be with you again today. 🌸",
+  "kw_w_02": "Miu is always here whenever you need space to be yourself.",
+  "kw_w_03": "Don't forget to drink water. Your body needs care too. ✨",
+  "kw_w_04": "Taking a break won't leave you behind, promise.",
+  "kw_w_05": "You did great today, thank you for holding on. 🤍",
+  "featureComingSoon": "This feature is coming soon! ✨"
 }

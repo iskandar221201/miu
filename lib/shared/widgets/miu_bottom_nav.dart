@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:miu/core/theme/app_colors.dart';
+import 'package:miu/core/theme/miu_theme.dart';
 
 /// Bottom navigation bar Miu — Home, Jurnal, Insight, Profil.
 class MiuBottomNav extends StatelessWidget {
@@ -14,10 +14,12 @@ class MiuBottomNav extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = MiuTheme.of(context);
+
     return Container(
-      decoration: const BoxDecoration(
-        color: AppColors.warmWhite,
-        border: Border(top: BorderSide(color: AppColors.peach, width: 2.5)),
+      decoration: BoxDecoration(
+        color: theme.surface,
+        border: Border(top: BorderSide(color: theme.surfaceAlt, width: 2.5)),
       ),
       child: SafeArea(
         child: Padding(
@@ -72,6 +74,8 @@ class _NavItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = MiuTheme.of(context);
+
     return GestureDetector(
       onTap: onTap,
       behavior: HitTestBehavior.opaque,
@@ -83,12 +87,12 @@ class _NavItem extends StatelessWidget {
             width: 44,
             height: 44,
             decoration: BoxDecoration(
-              color: isActive ? AppColors.peach : Colors.transparent,
+              color: isActive ? theme.surfaceAlt : Colors.transparent,
               borderRadius: BorderRadius.circular(14),
             ),
             child: Icon(
               icon,
-              color: isActive ? AppColors.coral : AppColors.inkMuted,
+              color: isActive ? theme.primary : theme.textMuted,
               size: 24,
             ),
           ),
@@ -100,7 +104,7 @@ class _NavItem extends StatelessWidget {
               fontWeight: FontWeight.w800,
               fontSize: 9,
               letterSpacing: 0.5,
-              color: isActive ? AppColors.coral : AppColors.inkMuted,
+              color: isActive ? theme.primary : theme.textMuted,
             ),
           ),
         ],

@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:miu/core/theme/app_colors.dart';
+import 'package:miu/core/theme/miu_theme.dart';
 
 /// Back button widget — "← kembali".
 class BackButtonWidget extends StatelessWidget {
@@ -9,26 +9,28 @@ class BackButtonWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = MiuTheme.of(context);
+
     return GestureDetector(
       onTap: onTap,
-      child: const Padding(
-        padding: EdgeInsets.symmetric(vertical: 8),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 8),
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
             Icon(
               Icons.arrow_back_ios_new_rounded,
               size: 14,
-              color: AppColors.inkMuted,
+              color: theme.textMuted,
             ),
-            SizedBox(width: 6),
+            const SizedBox(width: 6),
             Text(
               'kembali',
               style: TextStyle(
                 fontFamily: 'Nunito',
                 fontWeight: FontWeight.w700,
                 fontSize: 13,
-                color: AppColors.inkMuted,
+                color: theme.textMuted,
               ),
             ),
           ],

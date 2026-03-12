@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:miu/core/extensions/context_ext.dart';
-import 'package:miu/core/theme/app_colors.dart';
-import 'package:miu/core/theme/app_text_styles.dart';
+import 'package:miu/core/theme/miu_theme.dart';
 import 'package:miu/data/models/mood_type.dart';
 import 'package:miu/features/insight/providers/insight_provider.dart';
+import 'package:miu/shared/widgets/miu_blob_mascot.dart';
 
 /// Insight Screen: Statistik mini dari jurnal.
 class InsightScreen extends ConsumerWidget {
@@ -12,11 +12,12 @@ class InsightScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final theme = MiuTheme.of(context);
     final freqAsync = ref.watch(tagFrequencyProvider);
     final topMoodAsync = ref.watch(weekTopMoodProvider);
 
     return Scaffold(
-      backgroundColor: AppColors.cream,
+      backgroundColor: theme.background,
       appBar: AppBar(title: Text(context.l10n.insightTitle)),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(24),
@@ -26,33 +27,25 @@ class InsightScreen extends ConsumerWidget {
             Container(
               padding: const EdgeInsets.all(24),
               decoration: BoxDecoration(
-                color: AppColors.peach,
+                color: theme.surfaceAlt,
                 borderRadius: BorderRadius.circular(24),
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
-                    context.l10n.insightMoodLabel,
-                    style: AppTextStyles.bodySmall,
-                  ),
+                  Text(context.l10n.insightMoodLabel, style: theme.bodySmall),
                   const SizedBox(height: 12),
                   topMoodAsync.when(
                     data: (mood) {
                       if (mood == null) {
                         return Text(
                           context.l10n.insightEmptyMood,
-                          style: AppTextStyles.displayMedium.copyWith(
-                            fontSize: 18,
-                          ),
+                          style: theme.displayMedium.copyWith(fontSize: 18),
                         );
                       }
                       return Row(
                         children: [
-                          Text(
-                            mood.emoji,
-                            style: const TextStyle(fontSize: 40),
-                          ),
+                          MiuBlobMascot(emoji: mood.emoji, size: 60),
                           const SizedBox(width: 16),
                           Expanded(
                             child: Column(
@@ -60,11 +53,11 @@ class InsightScreen extends ConsumerWidget {
                               children: [
                                 Text(
                                   mood.toLocalizedString(context).toUpperCase(),
-                                  style: AppTextStyles.displayMedium,
+                                  style: theme.displayMedium,
                                 ),
                                 Text(
                                   context.l10n.insightMoodMessage,
-                                  style: AppTextStyles.bodySmall,
+                                  style: theme.bodySmall,
                                 ),
                               ],
                             ),
@@ -74,7 +67,7 @@ class InsightScreen extends ConsumerWidget {
                     },
                     loading: () =>
                         const Center(child: CircularProgressIndicator()),
-                    error: (_, __) => const Text('Error load data'),
+                    error: (err, stack) => const Text('Error load data'),
                   ),
                 ],
               ),
@@ -82,7 +75,7 @@ class InsightScreen extends ConsumerWidget {
             const SizedBox(height: 40),
             Text(
               context.l10n.insightTriggerLabel,
-              style: AppTextStyles.labelBold.copyWith(fontSize: 16),
+              style: theme.labelBold.copyWith(fontSize: 16),
             ),
             const SizedBox(height: 16),
             freqAsync.when(
@@ -104,19 +97,19 @@ class InsightScreen extends ConsumerWidget {
                         vertical: 16,
                       ),
                       decoration: BoxDecoration(
-                        color: AppColors.warmWhite,
+                        color: theme.surface,
                         borderRadius: BorderRadius.circular(16),
                         border: isTop
-                            ? Border.all(color: AppColors.rose, width: 2)
-                            : Border.all(color: AppColors.peach),
+                            ? Border.all(color: theme.primaryLight, width: 2)
+                            : Border.all(color: theme.surfaceAlt),
                       ),
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          Text('#${e.key}', style: AppTextStyles.bodyLarge),
+                          Text('#${e.key}', style: theme.bodyLarge),
                           Text(
                             context.l10n.insightTimes(e.value),
-                            style: AppTextStyles.labelBold,
+                            style: theme.labelBold,
                           ),
                         ],
                       ),
@@ -125,14 +118,14 @@ class InsightScreen extends ConsumerWidget {
                 );
               },
               loading: () => const Center(child: CircularProgressIndicator()),
-              error: (_, __) => const Text('Error load data'),
+              error: (err, stack) => const Text('Error load data'),
             ),
             const SizedBox(height: 48),
             Center(
               child: Text(
                 context.l10n.insightGraphMessage,
                 textAlign: TextAlign.center,
-                style: AppTextStyles.caption.copyWith(fontSize: 12),
+                style: theme.caption.copyWith(fontSize: 12),
               ),
             ),
           ],

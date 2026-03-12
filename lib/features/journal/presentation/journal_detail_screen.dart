@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:miu/core/theme/app_colors.dart';
-import 'package:miu/core/theme/app_text_styles.dart';
+import 'package:miu/core/theme/miu_theme.dart';
 import 'package:miu/data/models/mood_type.dart';
 import 'package:miu/features/journal/providers/journal_provider.dart';
 import 'package:miu/core/extensions/datetime_ext.dart';
 import 'package:miu/shared/widgets/back_button_widget.dart';
+import 'package:miu/shared/widgets/miu_blob_mascot.dart';
 
 /// Journal Detail Screen
 class JournalDetailScreen extends ConsumerWidget {
@@ -15,22 +15,24 @@ class JournalDetailScreen extends ConsumerWidget {
   final String entryId;
 
   void _confirmDelete(BuildContext context, WidgetRef ref) {
+    final theme = MiuTheme.of(context);
+
     showDialog(
       context: context,
       builder: (ctx) => AlertDialog(
-        backgroundColor: AppColors.warmWhite,
-        title: const Text('Hapus Catatan?', style: AppTextStyles.displayMedium),
-        content: const Text(
+        backgroundColor: theme.surface,
+        title: Text('Hapus Catatan?', style: theme.displayMedium),
+        content: Text(
           'Catatan ini akan hilang permanen dari hp-mu. Mau dilanjut?',
-          style: AppTextStyles.bodyLarge,
+          style: theme.bodyLarge,
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx),
-            child: const Text(
+            child: Text(
               'batal',
               style: TextStyle(
-                color: AppColors.inkSoft,
+                color: theme.textSecondary,
                 fontWeight: FontWeight.bold,
               ),
             ),
@@ -47,10 +49,10 @@ class JournalDetailScreen extends ConsumerWidget {
                 }
               });
             },
-            child: const Text(
+            child: Text(
               'hapus',
               style: TextStyle(
-                color: AppColors.warmRed,
+                color: theme.primaryDark,
                 fontWeight: FontWeight.bold,
               ),
             ),
@@ -62,10 +64,11 @@ class JournalDetailScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final theme = MiuTheme.of(context);
     final entryAsync = ref.watch(journalDetailProvider(entryId));
 
     return Scaffold(
-      backgroundColor: AppColors.cream,
+      backgroundColor: theme.background,
       body: SafeArea(
         child: entryAsync.when(
           data: (entry) {
@@ -83,9 +86,9 @@ class JournalDetailScreen extends ConsumerWidget {
                     children: [
                       BackButtonWidget(onTap: () => context.pop()),
                       IconButton(
-                        icon: const Icon(
+                        icon: Icon(
                           Icons.delete_outline_rounded,
-                          color: AppColors.inkMuted,
+                          color: theme.textMuted,
                         ),
                         onPressed: () => _confirmDelete(context, ref),
                       ),
@@ -97,13 +100,11 @@ class JournalDetailScreen extends ConsumerWidget {
                     children: [
                       Text(
                         entry.createdAt.formattedFull,
-                        style: AppTextStyles.displayMedium.copyWith(
-                          fontSize: 20,
-                        ),
+                        style: theme.displayMedium.copyWith(fontSize: 20),
                       ),
                       Text(
                         entry.createdAt.formattedShort.split('·')[1].trim(),
-                        style: AppTextStyles.caption.copyWith(fontSize: 12),
+                        style: theme.caption.copyWith(fontSize: 12),
                       ),
                     ],
                   ),
@@ -136,16 +137,16 @@ class JournalDetailScreen extends ConsumerWidget {
                     Container(
                       padding: const EdgeInsets.all(24),
                       decoration: BoxDecoration(
-                        color: AppColors.peach,
+                        color: theme.surfaceAlt,
                         borderRadius: BorderRadius.circular(24),
                       ),
                       child: Center(
                         child: Text(
                           entry.microPoetry!,
                           textAlign: TextAlign.center,
-                          style: AppTextStyles.bodyLarge.copyWith(
+                          style: theme.bodyLarge.copyWith(
                             fontStyle: FontStyle.italic,
-                            color: AppColors.inkSoft,
+                            color: theme.textSecondary,
                           ),
                         ),
                       ),
@@ -157,7 +158,7 @@ class JournalDetailScreen extends ConsumerWidget {
             );
           },
           loading: () => const Center(child: CircularProgressIndicator()),
-          error: (err, __) => Center(child: Text('Error: $err')),
+          error: (err, stack) => Center(child: Text('Error: $err')),
         ),
       ),
     );
@@ -183,12 +184,14 @@ class _DetailSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = MiuTheme.of(context);
+
     return Container(
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
-        color: AppColors.warmWhite,
+        color: theme.surface,
         borderRadius: BorderRadius.circular(24),
-        border: Border.all(color: AppColors.peach, width: 2),
+        border: Border.all(color: theme.surfaceAlt, width: 2),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -199,25 +202,24 @@ class _DetailSection extends StatelessWidget {
               const SizedBox(width: 10),
               Text(
                 title,
-                style: AppTextStyles.labelBold.copyWith(
+                style: theme.labelBold.copyWith(
                   fontSize: 14,
-                  color: AppColors.ink,
+                  color: theme.textPrimary,
                 ),
               ),
               const Spacer(),
-              if (mood != null)
-                Text(mood!.emoji, style: const TextStyle(fontSize: 18)),
+              if (mood != null) MiuBlobMascot(emoji: mood!.emoji, size: 24),
               if (truthAnswer != null)
                 Text(
                   'Ans: $truthAnswer',
-                  style: AppTextStyles.caption.copyWith(color: AppColors.coral),
+                  style: theme.caption.copyWith(color: theme.primary),
                 ),
             ],
           ),
           const SizedBox(height: 16),
           Text(
             content,
-            style: AppTextStyles.bodyLarge.copyWith(color: AppColors.inkSoft),
+            style: theme.bodyLarge.copyWith(color: theme.textSecondary),
           ),
           if (tags != null && tags!.isNotEmpty) ...[
             const SizedBox(height: 16),
@@ -227,11 +229,11 @@ class _DetailSection extends StatelessWidget {
               children: tags!.map((tag) {
                 return Text(
                   '#$tag',
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontFamily: 'Nunito',
                     fontWeight: FontWeight.w700,
                     fontSize: 12,
-                    color: AppColors.inkMuted,
+                    color: theme.textMuted,
                   ),
                 );
               }).toList(),

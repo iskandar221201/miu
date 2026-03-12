@@ -1,11 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:hive/hive.dart';
 import 'package:miu/l10n/app_localizations.dart';
 import 'package:go_router/go_router.dart';
 import 'package:miu/core/theme/app_theme.dart';
+import 'package:miu/core/theme/inherited_miu_theme.dart';
 import 'package:miu/core/constants/app_constants.dart';
 import 'package:miu/core/providers/locale_provider.dart';
+import 'package:miu/core/providers/theme_provider.dart';
 import 'package:miu/shared/widgets/miu_bottom_nav.dart';
 import 'package:miu/features/home/presentation/home_screen.dart';
 import 'package:miu/features/journal/presentation/journal_screen.dart';
@@ -13,22 +16,38 @@ import 'package:miu/features/journal/presentation/journal_detail_screen.dart';
 import 'package:miu/features/insight/presentation/insight_screen.dart';
 import 'package:miu/features/profile/presentation/profile_screen.dart';
 import 'package:miu/features/profile/presentation/language_screen.dart';
+import 'package:miu/features/profile/presentation/theme_screen.dart';
 import 'package:miu/features/grounding_bridge/presentation/step1_feeling_screen.dart';
 import 'package:miu/features/grounding_bridge/presentation/step2_fact_screen.dart';
 import 'package:miu/features/grounding_bridge/presentation/step3_synthesis_screen.dart';
 import 'package:miu/features/grounding_bridge/presentation/completion_screen.dart';
 import 'package:miu/features/daily_kind_words/presentation/widgets/kind_words_manage_screen.dart';
+import 'package:miu/features/onboarding/presentation/onboarding_screen.dart';
 
 /// Navigasi key global untuk shell.
 final _rootNavigatorKey = GlobalKey<NavigatorState>();
 final _shellNavigatorKey = GlobalKey<NavigatorState>();
 
+/// Apakah user sudah melewati onboarding?
+bool _isOnboardingDone() {
+  final box = Hive.box(HiveBoxes.settings);
+  return box.get(SettingsKeys.onboardingDone, defaultValue: false) as bool;
+}
+
 /// GoRouter provider.
 final routerProvider = Provider<GoRouter>((ref) {
   return GoRouter(
     navigatorKey: _rootNavigatorKey,
-    initialLocation: AppRoutes.home,
+    initialLocation: _isOnboardingDone()
+        ? AppRoutes.home
+        : AppRoutes.onboarding,
     routes: [
+      // Onboarding — di luar shell (tanpa bottom nav).
+      GoRoute(
+        path: AppRoutes.onboarding,
+        parentNavigatorKey: _rootNavigatorKey,
+        builder: (context, state) => const OnboardingScreen(),
+      ),
       // Shell route untuk bottom nav tabs.
       ShellRoute(
         navigatorKey: _shellNavigatorKey,
@@ -100,11 +119,17 @@ final routerProvider = Provider<GoRouter>((ref) {
         parentNavigatorKey: _rootNavigatorKey,
         builder: (context, state) => const LanguageScreen(),
       ),
+      // Theme switcher
+      GoRoute(
+        path: AppRoutes.profileTheme,
+        parentNavigatorKey: _rootNavigatorKey,
+        builder: (context, state) => const ThemeScreen(),
+      ),
     ],
   );
 });
 
-/// MaterialApp utama Miu.
+/// MaterialApp utama Miu — wrapped dengan InheritedMiuTheme.
 class MiuApp extends ConsumerWidget {
   const MiuApp({super.key});
 
@@ -112,27 +137,31 @@ class MiuApp extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final router = ref.watch(routerProvider);
     final locale = ref.watch(appLocaleNotifierProvider);
+    final miuTheme = ref.watch(miuThemeProvider);
 
-    return MaterialApp.router(
-      title: 'Miu Journal',
-      debugShowCheckedModeBanner: false,
-      theme: AppTheme.light,
-      routerConfig: router,
-      locale: locale,
-      supportedLocales: const [Locale('en'), Locale('id')],
-      localizationsDelegates: const [
-        AppLocalizations.delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-      ],
-      localeResolutionCallback: (locale, supportedLocales) {
-        if (locale == null) return const Locale('en');
-        for (final supported in supportedLocales) {
-          if (locale.languageCode == supported.languageCode) return supported;
-        }
-        return const Locale('en');
-      },
+    return InheritedMiuTheme(
+      theme: miuTheme,
+      child: MaterialApp.router(
+        title: 'Miu Journal',
+        debugShowCheckedModeBanner: false,
+        theme: AppTheme.fromMiuTheme(miuTheme),
+        routerConfig: router,
+        locale: locale,
+        supportedLocales: const [Locale('en'), Locale('id')],
+        localizationsDelegates: const [
+          AppLocalizations.delegate,
+          GlobalMaterialLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+        ],
+        localeResolutionCallback: (locale, supportedLocales) {
+          if (locale == null) return const Locale('en');
+          for (final supported in supportedLocales) {
+            if (locale.languageCode == supported.languageCode) return supported;
+          }
+          return const Locale('en');
+        },
+      ),
     );
   }
 }

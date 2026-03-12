@@ -268,7 +268,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get journalEmptyState =>
-      'No entries yet.\nStart your first Grounding Bridge session 🌸';
+      'It\'s quiet here.\nLet\'s write your first story today 🌸';
 
   @override
   String get insightTitle => 'your insights 📊';
@@ -401,10 +401,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get kindWordsAddButton => '+ add your own';
 
   @override
-  String get kindWordsAddTitle => 'New Kind Word';
+  String get kindWordsAddTitle => 'Add New Word';
 
   @override
-  String get kindWordsAddHint => 'Write something kind for yourself...';
+  String get kindWordsAddHint => 'Add your own affirmation...';
 
   @override
   String get kindWordsAddCta => 'save this ✨';
@@ -414,7 +414,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get kindWordsEmptyCustom =>
-      'No custom kind words yet.\nTap + to add your first one 🌸';
+      'No custom words yet. Miu will use defaults.';
 
   @override
   String get notifKindWordsTitle => 'Miu has something for you 🤍';
@@ -427,4 +427,144 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get emptyDefault => 'Nothing here yet.';
+
+  @override
+  String get themeNameFeminine => 'Warm & Soft';
+
+  @override
+  String get themeNameNeutral => 'Clean & Calm';
+
+  @override
+  String get themeDescFeminine => 'Cozy, playful, full of warmth 🌸';
+
+  @override
+  String get themeDescNeutral => 'Minimal, focused, no fuss.';
+
+  @override
+  String get step1SubtitleFeminine =>
+      'Just pour it all out, no need to be tidy 🤍';
+
+  @override
+  String get step1SubtitleNeutral =>
+      'Write what\'s on your mind. No filter needed.';
+
+  @override
+  String get step3CtaPrimaryFeminine => 'Take a breath & save 🤍';
+
+  @override
+  String get step3CtaPrimaryNeutral => 'Save entry';
+
+  @override
+  String get completionSubtitleFeminine =>
+      'You did something small but meaningful today 🤍';
+
+  @override
+  String get completionSubtitleNeutral => 'Session complete. Good work.';
+
+  @override
+  String get loadingDefaultFeminine => 'Miu is listening, hang on...';
+
+  @override
+  String get loadingDefaultNeutral => 'Saving...';
+
+  @override
+  String get homeEmptyStateFeminine =>
+      'No entries today. That\'s okay — Miu is still here 🤍';
+
+  @override
+  String get homeEmptyStateNeutral => 'No entries today.';
+
+  @override
+  String get onboardingWelcomeSubtitle => 'A safe space for your busy mind 🤍';
+
+  @override
+  String get onboardingNextButton => 'Continue →';
+
+  @override
+  String get onboardingThemeTitle => 'Choose your style';
+
+  @override
+  String get onboardingThemeSubtitle =>
+      'Pick the vibe that feels right for you. You can change it anytime.';
+
+  @override
+  String get onboardingNameTitle => 'What should we call you?';
+
+  @override
+  String get onboardingNameSubtitle => 'Just a nickname, keep it simple.';
+
+  @override
+  String get onboardingFinishButton => 'Let\'s go! ✨';
+
+  @override
+  String get kindWordsCustomTitle => 'Your Words';
+
+  @override
+  String get kindWordsManageTitle => 'Kind Words';
+
+  @override
+  String homeGreetingTitle(String name) {
+    return 'hi, $name 🤍';
+  }
+
+  @override
+  String get homeGreetingQuestion => 'how was your day?';
+
+  @override
+  String get kw_v_01 =>
+      'It\'s okay if all you did today was survive. That\'s enough. 🤍';
+
+  @override
+  String get kw_v_02 =>
+      'Your feelings are valid. Don\'t rush to feel \"okay\" again.';
+
+  @override
+  String get kw_v_03 =>
+      'Miu is here to listen. You don\'t have to be perfect to share.';
+
+  @override
+  String get kw_v_04 => 'Take a deep breath. The world can wait for you.';
+
+  @override
+  String get kw_v_05 =>
+      'If today feels heavy, remember — Miu will never judge you.';
+
+  @override
+  String get kw_g_01 =>
+      'One small step today is still progress. So proud of you!';
+
+  @override
+  String get kw_g_02 =>
+      'Whatever you\'re thinking, remember you are bigger than your thoughts.';
+
+  @override
+  String get kw_g_03 =>
+      'Feel the ground beneath your feet right now... you are safe here.';
+
+  @override
+  String get kw_g_04 =>
+      'Not everything you think is a fact. Let\'s untangle it slowly.';
+
+  @override
+  String get kw_g_05 => 'Try to say one softer word to yourself today.';
+
+  @override
+  String get kw_w_01 => 'Hiii! So happy to be with you again today. 🌸';
+
+  @override
+  String get kw_w_02 =>
+      'Miu is always here whenever you need space to be yourself.';
+
+  @override
+  String get kw_w_03 =>
+      'Don\'t forget to drink water. Your body needs care too. ✨';
+
+  @override
+  String get kw_w_04 => 'Taking a break won\'t leave you behind, promise.';
+
+  @override
+  String get kw_w_05 => 'You did great today, thank you for holding on. 🤍';
+
+  @override
+  String get featureComingSoon => 'This feature is coming soon! ✨';
 }

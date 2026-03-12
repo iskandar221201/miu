@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:miu/core/theme/app_colors.dart';
+import 'package:miu/core/theme/miu_theme.dart';
 import 'package:miu/core/constants/app_constants.dart';
 
 /// Toggle tag pill component.
@@ -17,6 +17,8 @@ class MiuTagChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = MiuTheme.of(context);
+
     return GestureDetector(
       onTap: onTap,
       child: AnimatedContainer(
@@ -24,9 +26,9 @@ class MiuTagChip extends StatelessWidget {
         curve: Curves.easeOut,
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 7),
         decoration: BoxDecoration(
-          color: isSelected ? AppColors.coral : AppColors.peach,
+          color: isSelected ? theme.primary : theme.surfaceAlt,
           border: Border.all(
-            color: isSelected ? AppColors.warmRed : AppColors.blush,
+            color: isSelected ? theme.primaryDark : theme.border,
             width: 2,
           ),
           borderRadius: BorderRadius.circular(AppRadius.pill),
@@ -37,7 +39,7 @@ class MiuTagChip extends StatelessWidget {
             fontFamily: 'Nunito',
             fontWeight: FontWeight.w700,
             fontSize: 12,
-            color: isSelected ? AppColors.warmWhite : AppColors.warmRed,
+            color: isSelected ? theme.surface : theme.primaryDark,
           ),
         ),
       ),

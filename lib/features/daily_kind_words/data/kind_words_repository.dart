@@ -1,9 +1,10 @@
+import 'package:flutter/widgets.dart';
 import 'package:miu/features/daily_kind_words/models/kind_word.dart';
 
 /// Abstract interface untuk daily kind words.
 abstract class KindWordsRepository {
   /// Ambil kata untuk hari ini (cek cache, ganti jika hari baru).
-  Future<KindWord> getTodayWord();
+  Future<KindWord> getTodayWord(BuildContext context);
 
   /// Semua kata custom buatan user.
   Future<List<KindWord>> getCustomWords();

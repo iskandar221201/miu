@@ -1,4 +1,5 @@
 import 'dart:math';
+import 'package:flutter/widgets.dart';
 import 'package:hive/hive.dart';
 import 'package:intl/intl.dart';
 import 'package:miu/core/constants/app_constants.dart';
@@ -27,9 +28,9 @@ class HiveKindWordsRepository implements KindWordsRepository {
   }
 
   /// Cari kata berdasarkan ID — cek default dulu, lalu custom.
-  KindWord? _findWordById(String id) {
+  KindWord? _findWordById(String id, BuildContext context) {
     // Cek di default words
-    for (final record in kDefaultKindWords) {
+    for (final record in getDefaultKindWords(context)) {
       if (record.id == id) return _fromRecord(record);
     }
     // Cek di custom words
@@ -37,23 +38,22 @@ class HiveKindWordsRepository implements KindWordsRepository {
   }
 
   @override
-  Future<KindWord> getTodayWord() async {
+  Future<KindWord> getTodayWord(BuildContext context) async {
     final today = DateFormat('yyyy-MM-dd').format(DateTime.now());
     final lastDate = _settingsBox.get(SettingsKeys.lastShownDate) as String?;
 
     if (lastDate == today) {
       final lastId = _settingsBox.get(SettingsKeys.lastShownWordId) as String?;
       if (lastId != null) {
-        final found = _findWordById(lastId);
+        final found = _findWordById(lastId, context);
         if (found != null) return found;
       }
     }
 
     // Hari baru — pilih random
-    final allWords = [
-      ...kDefaultKindWords.map(_fromRecord),
-      ...await getCustomWords(),
-    ];
+    final defaultWords = getDefaultKindWords(context).map(_fromRecord).toList();
+    final customWords = await getCustomWords();
+    final allWords = [...defaultWords, ...customWords];
     final random = allWords[Random().nextInt(allWords.length)];
 
     await _settingsBox.put(SettingsKeys.lastShownDate, today);

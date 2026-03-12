@@ -2,11 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:miu/core/extensions/context_ext.dart';
-import 'package:miu/core/theme/app_colors.dart';
-import 'package:miu/core/theme/app_text_styles.dart';
+import 'package:miu/core/theme/miu_theme.dart';
 import 'package:miu/core/constants/app_constants.dart';
+import 'package:miu/data/models/mood_type.dart';
 import 'package:miu/features/grounding_bridge/providers/grounding_provider.dart';
 import 'package:miu/shared/widgets/miu_button.dart';
+import 'package:miu/shared/widgets/miu_blob_mascot.dart';
 
 /// Completion Screen — Tampil setelah save jurnal dengan micro-poetry.
 class CompletionScreen extends ConsumerStatefulWidget {
@@ -20,7 +21,6 @@ class _CompletionScreenState extends ConsumerState<CompletionScreen> {
   @override
   void initState() {
     super.initState();
-    // After returning from this screen, we want a clean state next time
     Future.microtask(() {
       ref.read(groundingSessionProvider.notifier).reset();
     });
@@ -28,10 +28,11 @@ class _CompletionScreenState extends ConsumerState<CompletionScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final theme = MiuTheme.of(context);
     final state = ref.read(groundingSessionProvider);
 
     return Scaffold(
-      backgroundColor: AppColors.rose,
+      backgroundColor: theme.primaryLight,
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.all(24),
@@ -43,19 +44,20 @@ class _CompletionScreenState extends ConsumerState<CompletionScreen> {
                   width: 100,
                   height: 100,
                   decoration: BoxDecoration(
-                    color: AppColors.warmWhite.withValues(alpha: 0.2),
+                    color: theme.surface.withValues(alpha: 0.2),
                     shape: BoxShape.circle,
                   ),
-                  child: const Center(
-                    child: Text('🌱', style: TextStyle(fontSize: 50)),
+                  child: MiuBlobMascot(
+                    emoji: state.mood?.emoji ?? '😊',
+                    size: 70,
                   ),
                 ),
                 const SizedBox(height: 32),
                 Text(
                   context.l10n.completionTitle,
                   textAlign: TextAlign.center,
-                  style: AppTextStyles.displayMedium.copyWith(
-                    color: AppColors.warmWhite,
+                  style: theme.displayMedium.copyWith(
+                    color: theme.surface,
                     fontSize: 22,
                   ),
                 ),
@@ -63,8 +65,8 @@ class _CompletionScreenState extends ConsumerState<CompletionScreen> {
                 Text(
                   context.l10n.completionSubtitle,
                   textAlign: TextAlign.center,
-                  style: AppTextStyles.bodySmall.copyWith(
-                    color: AppColors.warmWhite.withValues(alpha: 0.8),
+                  style: theme.bodySmall.copyWith(
+                    color: theme.surface.withValues(alpha: 0.8),
                   ),
                 ),
                 const SizedBox(height: 48),
@@ -74,15 +76,15 @@ class _CompletionScreenState extends ConsumerState<CompletionScreen> {
                     vertical: 20,
                   ),
                   decoration: BoxDecoration(
-                    color: AppColors.warmWhite,
+                    color: theme.surface,
                     borderRadius: BorderRadius.circular(20),
                   ),
                   child: Column(
                     children: [
                       Text(
                         context.l10n.completionStreak,
-                        style: AppTextStyles.caption.copyWith(
-                          color: AppColors.rose,
+                        style: theme.caption.copyWith(
+                          color: theme.primaryLight,
                           fontSize: 11,
                         ),
                       ),
@@ -91,9 +93,9 @@ class _CompletionScreenState extends ConsumerState<CompletionScreen> {
                         state.microPoetry ??
                             'Semua akan baik-baik saja.\nTeruslah melangkah pelan-pelan.',
                         textAlign: TextAlign.center,
-                        style: AppTextStyles.bodyLarge.copyWith(
+                        style: theme.bodyLarge.copyWith(
                           fontStyle: FontStyle.italic,
-                          color: AppColors.inkSoft,
+                          color: theme.textSecondary,
                         ),
                       ),
                     ],

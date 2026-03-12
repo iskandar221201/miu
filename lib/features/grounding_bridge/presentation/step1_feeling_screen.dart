@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:miu/core/theme/app_colors.dart';
-import 'package:miu/core/theme/app_text_styles.dart';
+import 'package:miu/core/theme/miu_theme.dart';
 import 'package:miu/core/extensions/context_ext.dart';
 import 'package:miu/core/constants/app_constants.dart';
 import 'package:miu/data/models/mood_type.dart';
@@ -10,6 +9,7 @@ import 'package:miu/features/grounding_bridge/providers/grounding_provider.dart'
 import 'package:miu/shared/widgets/miu_button.dart';
 import 'package:miu/shared/widgets/miu_text_field.dart';
 import 'package:miu/shared/widgets/miu_step_badge.dart';
+import 'package:miu/shared/widgets/miu_blob_mascot.dart';
 
 /// Step 1: Feeling Layer (Apa yang dirasa)
 class Step1FeelingScreen extends ConsumerStatefulWidget {
@@ -58,8 +58,10 @@ class _Step1FeelingScreenState extends ConsumerState<Step1FeelingScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final theme = MiuTheme.of(context);
+
     return Scaffold(
-      backgroundColor: AppColors.cream,
+      backgroundColor: theme.background,
       appBar: AppBar(
         leading: IconButton(
           icon: const Icon(Icons.close_rounded),
@@ -74,9 +76,9 @@ class _Step1FeelingScreenState extends ConsumerState<Step1FeelingScreen> {
             children: [
               MiuStepBadge(icon: '☁️', label: context.l10n.step1Badge),
               const SizedBox(height: 20),
-              Text(context.l10n.step1Title, style: AppTextStyles.displayMedium),
+              Text(context.l10n.step1Title, style: theme.displayMedium),
               const SizedBox(height: 8),
-              Text(context.l10n.step1Subtitle, style: AppTextStyles.bodySmall),
+              Text(context.l10n.step1Subtitle, style: theme.bodySmall),
               const SizedBox(height: 24),
               MiuTextField(
                 controller: _controller,
@@ -86,7 +88,7 @@ class _Step1FeelingScreenState extends ConsumerState<Step1FeelingScreen> {
               const SizedBox(height: 32),
               Text(
                 context.l10n.step1MoodLabel,
-                style: AppTextStyles.labelBold.copyWith(fontSize: 14),
+                style: theme.labelBold.copyWith(fontSize: 14),
               ),
               const SizedBox(height: 16),
               Wrap(
@@ -104,9 +106,9 @@ class _Step1FeelingScreenState extends ConsumerState<Step1FeelingScreen> {
                       decoration: BoxDecoration(
                         color: isSelected
                             ? Color(mood.colorValue)
-                            : AppColors.warmWhite,
+                            : theme.surface,
                         border: Border.all(
-                          color: isSelected ? AppColors.coral : AppColors.peach,
+                          color: isSelected ? theme.primary : theme.surfaceAlt,
                           width: 2,
                         ),
                         borderRadius: BorderRadius.circular(16),
@@ -114,9 +116,9 @@ class _Step1FeelingScreenState extends ConsumerState<Step1FeelingScreen> {
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          Text(
-                            mood.emoji,
-                            style: const TextStyle(fontSize: 16),
+                          MiuBlobMascot(
+                            emoji: mood.emoji,
+                            size: 24, // Ukuran pas untuk inline di Wrap
                           ),
                           const SizedBox(width: 8),
                           Text(
@@ -126,8 +128,8 @@ class _Step1FeelingScreenState extends ConsumerState<Step1FeelingScreen> {
                               fontWeight: FontWeight.w700,
                               fontSize: 13,
                               color: isSelected
-                                  ? AppColors.ink
-                                  : AppColors.inkSoft,
+                                  ? theme.textPrimary
+                                  : theme.textSecondary,
                             ),
                           ),
                         ],

@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:miu/core/theme/app_colors.dart';
+import 'package:miu/core/theme/miu_theme.dart';
 import 'package:miu/core/constants/app_constants.dart';
 
 /// Styled text input / textarea Miu.
@@ -23,6 +23,8 @@ class MiuTextField extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = MiuTheme.of(context);
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -31,11 +33,11 @@ class MiuTextField extends StatelessWidget {
             padding: const EdgeInsets.only(left: 4, bottom: 8),
             child: Text(
               promptLabel!,
-              style: const TextStyle(
+              style: TextStyle(
                 fontFamily: 'Nunito',
                 fontWeight: FontWeight.w800,
                 fontSize: 13,
-                color: AppColors.coral,
+                color: theme.primary,
                 letterSpacing: 0.5,
               ),
             ),
@@ -43,8 +45,8 @@ class MiuTextField extends StatelessWidget {
         Container(
           padding: const EdgeInsets.all(16),
           decoration: BoxDecoration(
-            color: AppColors.warmWhite,
-            border: Border.all(color: AppColors.peach, width: 2.5),
+            color: theme.surface,
+            border: Border.all(color: theme.surfaceAlt, width: 2.5),
             borderRadius: BorderRadius.circular(AppRadius.card),
           ),
           child: TextField(
@@ -52,20 +54,20 @@ class MiuTextField extends StatelessWidget {
             onChanged: onChanged,
             minLines: minLines,
             maxLines: maxLines,
-            style: const TextStyle(
+            style: TextStyle(
               fontFamily: 'Quicksand',
               fontWeight: FontWeight.w600,
               fontSize: 15,
-              color: AppColors.ink,
+              color: theme.textPrimary,
               height: 1.6,
             ),
             decoration: InputDecoration(
               hintText: hintText,
-              hintStyle: const TextStyle(
+              hintStyle: TextStyle(
                 fontFamily: 'Quicksand',
                 fontWeight: FontWeight.w500,
                 fontSize: 15,
-                color: AppColors.inkMuted,
+                color: theme.textMuted,
                 fontStyle: FontStyle.italic,
               ),
               border: InputBorder.none,

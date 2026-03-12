@@ -96,7 +96,7 @@
   "journalTitle": "jurnal kamu 📖",
   "journalSubtitle": "semua ceritamu tersimpan aman di sini",
   "journalSearchHint": "cari entri...",
-  "journalEmptyState": "Belum ada entri.\nMulai sesi Grounding Bridge pertamamu 🌸",
+  "journalEmptyState": "Kosong nih halamannya.\nYuk, mulai tulis cerita pertamamu hari ini 🌸",
 
   "insightTitle": "insight kamu 📊",
   "insightSubtitle": "berdasarkan data yang kamu input sendiri",
@@ -150,5 +150,60 @@
 
   "loadingDefault": "Miu lagi dengerin kamu, tunggu sebentar ya...",
   "errorDefault": "Aduh, ada yang salah. Coba lagi ya.",
-  "emptyDefault": "Belum ada apa-apa di sini."
+  "emptyDefault": "Belum ada apa-apa di sini.",
+
+  "themeNameFeminine": "Hangat & Lembut",
+  "themeNameNeutral": "Bersih & Tenang",
+  "themeDescFeminine": "Cozy, playful, penuh kehangatan 🌸",
+  "themeDescNeutral": "Minimalis, fokus, tanpa lebay.",
+
+  "step1SubtitleFeminine": "Ceritain aja dulu, nggak perlu rapi 🤍",
+  "step1SubtitleNeutral": "Tulis apa yang ada di pikiranmu. Bebas.",
+  "step3CtaPrimaryFeminine": "Tarik napas & simpan 🤍",
+  "step3CtaPrimaryNeutral": "Simpan entri",
+  "completionSubtitleFeminine": "Kamu udah ngelakuin sesuatu yang berarti hari ini 🤍",
+  "completionSubtitleNeutral": "Sesi selesai. Kerja bagus.",
+  "loadingDefaultFeminine": "Miu lagi dengerin kamu, tunggu sebentar ya...",
+  "loadingDefaultNeutral": "Menyimpan...",
+  "homeEmptyStateFeminine": "Belum ada cerita hari ini. Miu tetap di sini 🤍",
+  "homeEmptyStateNeutral": "Belum ada entri hari ini.",
+
+  "onboardingWelcomeSubtitle": "Ruang aman buat pikiran yang lagi rame 🤍",
+  "onboardingNextButton": "Lanjut →",
+  "onboardingThemeTitle": "Pilih gayamu",
+  "onboardingThemeSubtitle": "Pilih nuansa yang paling cocok buat kamu. Bisa diganti kapan aja.",
+  "onboardingNameTitle": "Mau dipanggil apa?",
+  "onboardingNameSubtitle": "Nama panggilan aja, santai.",
+  "onboardingFinishButton": "Yuk mulai! ✨",
+
+  "kindWordsAddTitle": "Tambah Kata Baru",
+  "kindWordsAddHint": "Tambahkan kalimat penguatmu...",
+  "kindWordsCustomTitle": "Kata Buatanmu",
+  "kindWordsEmptyCustom": "Belum ada kata custom. Miu akan pakai kata bawaan.",
+  "kindWordsManageTitle": "Kata Baik",
+
+  "homeGreetingTitle": "haii, {name} 🤍",
+  "@homeGreetingTitle": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "homeGreetingQuestion": "bagaimana harimu?",
+
+  "kw_v_01": "Nggak apa-apa kalau hari ini cuma bisa bertahan. Itu udah cukup kok. 🤍",
+  "kw_v_02": "Perasaan kamu valid, nggak usah buru-buru buat ngerasa \"oke\" lagi.",
+  "kw_v_03": "Miu di sini buat dengerin, nggak usah rapi-rapi kalau mau cerita ya.",
+  "kw_v_04": "Napas dulu sebentar yuk, dunia bisa nunggu kamu kok.",
+  "kw_v_05": "Kalau hari ini terasa berat, inget ya — Miu nggak bakal nge-judge kamu.",
+  "kw_g_01": "Satu langkah kecil hari ini tetaplah kemajuan. Bangga deh sama kamu!",
+  "kw_g_02": "Apapun yang kamu rasain, ingat kalau kamu lebih besar dari pikiranmu sendiri.",
+  "kw_g_03": "Coba rasain pijakan kakimu sekarang... kamu aman di sini.",
+  "kw_g_04": "Nggak semua yang kamu pikirkan itu fakta. Yuk, kita urai pelan-pelan.",
+  "kw_g_05": "Coba ucapin satu kata yang lebih lembut ke dirimu sendiri hari ini.",
+  "kw_w_01": "Haii! Seneng banget bisa nemenin kamu lagi hari ini. 🌸",
+  "kw_w_02": "Miu selalu di sini kapanpun kamu butuh ruang buat jadi diri sendiri.",
+  "kw_w_03": "Jangan lupa minum ya, tubuhmu juga butuh disayang. ✨",
+  "kw_w_04": "Istirahat sejenak nggak bikin kamu tertinggal kok, beneran deh.",
+  "kw_w_05": "Kamu udah hebat banget hari ini, terima kasih ya udah bertahan. 🤍",
+  "featureComingSoon": "Fitur ini segera hadir! ✨"
 }

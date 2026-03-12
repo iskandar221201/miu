@@ -42,11 +42,17 @@ class SettingsKeys {
   static const String userAvatar = 'user_avatar';
   static const String dailyReminderTime = 'daily_reminder_time';
 
-  /// Key untuk preferensi tema aplikasi.
+  /// Key untuk preferensi tema aplikasi (legacy).
   static const String themeMode = 'theme_mode';
 
   /// Key untuk preferensi bahasa aplikasi (en/id).
   static const String appLocale = 'app_locale';
+
+  /// Key untuk theme mode baru ('feminine' | 'neutral').
+  static const String appThemeMode = 'app_theme_mode';
+
+  /// Key untuk status onboarding (bool).
+  static const String onboardingDone = 'onboarding_done';
 }
 
 /// Notification constants.
@@ -75,5 +81,7 @@ class AppRoutes {
   static const String insight = '/insight';
   static const String profile = '/profile';
   static const String profileLanguage = '/profile/language';
+  static const String profileTheme = '/profile/theme';
   static const String kindWordsManage = '/profile/kind-words';
+  static const String onboarding = '/onboarding';
 }

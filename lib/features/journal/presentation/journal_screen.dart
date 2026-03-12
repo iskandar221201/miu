@@ -2,12 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:miu/core/extensions/context_ext.dart';
-import 'package:miu/core/theme/app_colors.dart';
-import 'package:miu/core/theme/app_text_styles.dart';
+import 'package:miu/core/theme/miu_theme.dart';
 import 'package:miu/core/constants/app_constants.dart';
 import 'package:miu/data/models/mood_type.dart';
 import 'package:miu/features/journal/providers/journal_provider.dart';
 import 'package:miu/core/extensions/datetime_ext.dart';
+import 'package:miu/shared/widgets/miu_blob_mascot.dart';
 
 /// Journal List Screen — Tampil daftar semua entri.
 class JournalScreen extends ConsumerWidget {
@@ -15,10 +15,11 @@ class JournalScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final theme = MiuTheme.of(context);
     final entriesAsync = ref.watch(journalListProvider);
 
     return Scaffold(
-      backgroundColor: AppColors.cream,
+      backgroundColor: theme.background,
       appBar: AppBar(title: Text(context.l10n.journalTitle)),
       body: entriesAsync.when(
         data: (entries) {
@@ -32,7 +33,7 @@ class JournalScreen extends ConsumerWidget {
                   Text(
                     context.l10n.journalEmptyState,
                     textAlign: TextAlign.center,
-                    style: AppTextStyles.bodyLarge,
+                    style: theme.bodyLarge,
                   ),
                 ],
               ),
@@ -42,7 +43,7 @@ class JournalScreen extends ConsumerWidget {
           return ListView.separated(
             padding: const EdgeInsets.all(24),
             itemCount: entries.length,
-            separatorBuilder: (_, __) => const SizedBox(height: 16),
+            separatorBuilder: (context, index) => const SizedBox(height: 16),
             itemBuilder: (context, index) {
               final entry = entries[index];
               return GestureDetector(
@@ -54,9 +55,9 @@ class JournalScreen extends ConsumerWidget {
                 child: Container(
                   padding: const EdgeInsets.all(20),
                   decoration: BoxDecoration(
-                    color: AppColors.warmWhite,
+                    color: theme.surface,
                     borderRadius: BorderRadius.circular(24),
-                    border: Border.all(color: AppColors.peach, width: 2.5),
+                    border: Border.all(color: theme.surfaceAlt, width: 2.5),
                   ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -76,24 +77,18 @@ class JournalScreen extends ConsumerWidget {
                             child: Row(
                               mainAxisSize: MainAxisSize.min,
                               children: [
-                                Text(
-                                  entry.mood.emoji,
-                                  style: const TextStyle(fontSize: 14),
+                                MiuBlobMascot(
+                                  emoji: entry.mood.emoji,
+                                  size: 20,
                                 ),
                                 const SizedBox(width: 6),
                                 Text(
                                   entry.mood.toLocalizedString(context),
-                                  style: const TextStyle(
+                                  style: TextStyle(
                                     fontFamily: 'Nunito',
-                                    fontWeight:
-                                        String.fromEnvironment(
-                                              'dart.vm.product',
-                                            ) ==
-                                            'true'
-                                        ? FontWeight.w700
-                                        : FontWeight.bold,
+                                    fontWeight: FontWeight.bold,
                                     fontSize: 11,
-                                    color: AppColors.ink,
+                                    color: theme.textPrimary,
                                   ),
                                 ),
                               ],
@@ -101,7 +96,7 @@ class JournalScreen extends ConsumerWidget {
                           ),
                           Text(
                             entry.createdAt.formattedShort,
-                            style: AppTextStyles.caption,
+                            style: theme.caption,
                           ),
                         ],
                       ),
@@ -110,7 +105,7 @@ class JournalScreen extends ConsumerWidget {
                         entry.feelingText,
                         maxLines: 3,
                         overflow: TextOverflow.ellipsis,
-                        style: AppTextStyles.bodyLarge.copyWith(height: 1.5),
+                        style: theme.bodyLarge.copyWith(height: 1.5),
                       ),
                       if (entry.tags.isNotEmpty) ...[
                         const SizedBox(height: 16),
@@ -120,11 +115,11 @@ class JournalScreen extends ConsumerWidget {
                           children: entry.tags.map((tag) {
                             return Text(
                               '#$tag',
-                              style: const TextStyle(
+                              style: TextStyle(
                                 fontFamily: 'Nunito',
                                 fontWeight: FontWeight.w700,
                                 fontSize: 12,
-                                color: AppColors.inkMuted,
+                                color: theme.textMuted,
                               ),
                             );
                           }).toList(),
@@ -138,7 +133,7 @@ class JournalScreen extends ConsumerWidget {
           );
         },
         loading: () => const Center(child: CircularProgressIndicator()),
-        error: (err, __) => Center(child: Text('Error: $err')),
+        error: (err, stack) => Center(child: Text('Error: $err')),
       ),
     );
   }

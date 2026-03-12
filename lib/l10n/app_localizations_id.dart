@@ -271,7 +271,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get journalEmptyState =>
-      'Belum ada entri.\nMulai sesi Grounding Bridge pertamamu 🌸';
+      'Kosong nih halamannya.\nYuk, mulai tulis cerita pertamamu hari ini 🌸';
 
   @override
   String get insightTitle => 'insight kamu 📊';
@@ -404,11 +404,10 @@ class AppLocalizationsId extends AppLocalizations {
   String get kindWordsAddButton => '+ tulis pesan baru';
 
   @override
-  String get kindWordsAddTitle => 'Tambah Pesan Semangat';
+  String get kindWordsAddTitle => 'Tambah Kata Baru';
 
   @override
-  String get kindWordsAddHint =>
-      'Tulis sesuatu yang manis atau menguatkan buat dirimu...';
+  String get kindWordsAddHint => 'Tambahkan kalimat penguatmu...';
 
   @override
   String get kindWordsAddCta => 'simpan pesan ✨';
@@ -418,7 +417,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get kindWordsEmptyCustom =>
-      'Belum ada pesan buatanmu sendiri.\nKetuk + buat tulis yang pertama ya 🌸';
+      'Belum ada kata custom. Miu akan pakai kata bawaan.';
 
   @override
   String get notifKindWordsTitle => 'Miu punya sesuatu buat kamu 🤍';
@@ -431,4 +430,147 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get emptyDefault => 'Belum ada apa-apa di sini.';
+
+  @override
+  String get themeNameFeminine => 'Hangat & Lembut';
+
+  @override
+  String get themeNameNeutral => 'Bersih & Tenang';
+
+  @override
+  String get themeDescFeminine => 'Cozy, playful, penuh kehangatan 🌸';
+
+  @override
+  String get themeDescNeutral => 'Minimalis, fokus, tanpa lebay.';
+
+  @override
+  String get step1SubtitleFeminine => 'Ceritain aja dulu, nggak perlu rapi 🤍';
+
+  @override
+  String get step1SubtitleNeutral => 'Tulis apa yang ada di pikiranmu. Bebas.';
+
+  @override
+  String get step3CtaPrimaryFeminine => 'Tarik napas & simpan 🤍';
+
+  @override
+  String get step3CtaPrimaryNeutral => 'Simpan entri';
+
+  @override
+  String get completionSubtitleFeminine =>
+      'Kamu udah ngelakuin sesuatu yang berarti hari ini 🤍';
+
+  @override
+  String get completionSubtitleNeutral => 'Sesi selesai. Kerja bagus.';
+
+  @override
+  String get loadingDefaultFeminine =>
+      'Miu lagi dengerin kamu, tunggu sebentar ya...';
+
+  @override
+  String get loadingDefaultNeutral => 'Menyimpan...';
+
+  @override
+  String get homeEmptyStateFeminine =>
+      'Belum ada cerita hari ini. Miu tetap di sini 🤍';
+
+  @override
+  String get homeEmptyStateNeutral => 'Belum ada entri hari ini.';
+
+  @override
+  String get onboardingWelcomeSubtitle =>
+      'Ruang aman buat pikiran yang lagi rame 🤍';
+
+  @override
+  String get onboardingNextButton => 'Lanjut →';
+
+  @override
+  String get onboardingThemeTitle => 'Pilih gayamu';
+
+  @override
+  String get onboardingThemeSubtitle =>
+      'Pilih nuansa yang paling cocok buat kamu. Bisa diganti kapan aja.';
+
+  @override
+  String get onboardingNameTitle => 'Mau dipanggil apa?';
+
+  @override
+  String get onboardingNameSubtitle => 'Nama panggilan aja, santai.';
+
+  @override
+  String get onboardingFinishButton => 'Yuk mulai! ✨';
+
+  @override
+  String get kindWordsCustomTitle => 'Kata Buatanmu';
+
+  @override
+  String get kindWordsManageTitle => 'Kata Baik';
+
+  @override
+  String homeGreetingTitle(String name) {
+    return 'haii, $name 🤍';
+  }
+
+  @override
+  String get homeGreetingQuestion => 'bagaimana harimu?';
+
+  @override
+  String get kw_v_01 =>
+      'Nggak apa-apa kalau hari ini cuma bisa bertahan. Itu udah cukup kok. 🤍';
+
+  @override
+  String get kw_v_02 =>
+      'Perasaan kamu valid, nggak usah buru-buru buat ngerasa \"oke\" lagi.';
+
+  @override
+  String get kw_v_03 =>
+      'Miu di sini buat dengerin, nggak usah rapi-rapi kalau mau cerita ya.';
+
+  @override
+  String get kw_v_04 => 'Napas dulu sebentar yuk, dunia bisa nunggu kamu kok.';
+
+  @override
+  String get kw_v_05 =>
+      'Kalau hari ini terasa berat, inget ya — Miu nggak bakal nge-judge kamu.';
+
+  @override
+  String get kw_g_01 =>
+      'Satu langkah kecil hari ini tetaplah kemajuan. Bangga deh sama kamu!';
+
+  @override
+  String get kw_g_02 =>
+      'Apapun yang kamu rasain, ingat kalau kamu lebih besar dari pikiranmu sendiri.';
+
+  @override
+  String get kw_g_03 =>
+      'Coba rasain pijakan kakimu sekarang... kamu aman di sini.';
+
+  @override
+  String get kw_g_04 =>
+      'Nggak semua yang kamu pikirkan itu fakta. Yuk, kita urai pelan-pelan.';
+
+  @override
+  String get kw_g_05 =>
+      'Coba ucapin satu kata yang lebih lembut ke dirimu sendiri hari ini.';
+
+  @override
+  String get kw_w_01 =>
+      'Haii! Seneng banget bisa nemenin kamu lagi hari ini. 🌸';
+
+  @override
+  String get kw_w_02 =>
+      'Miu selalu di sini kapanpun kamu butuh ruang buat jadi diri sendiri.';
+
+  @override
+  String get kw_w_03 => 'Jangan lupa minum ya, tubuhmu juga butuh disayang. ✨';
+
+  @override
+  String get kw_w_04 =>
+      'Istirahat sejenak nggak bikin kamu tertinggal kok, beneran deh.';
+
+  @override
+  String get kw_w_05 =>
+      'Kamu udah hebat banget hari ini, terima kasih ya udah bertahan. 🤍';
+
+  @override
+  String get featureComingSoon => 'Fitur ini segera hadir! ✨';
 }

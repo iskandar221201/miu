@@ -587,7 +587,7 @@ abstract class AppLocalizations {
   /// No description provided for @journalEmptyState.
   ///
   /// In en, this message translates to:
-  /// **'No entries yet.\nStart your first Grounding Bridge session 🌸'**
+  /// **'It\'s quiet here.\nLet\'s write your first story today 🌸'**
   String get journalEmptyState;
 
   /// No description provided for @insightTitle.
@@ -833,13 +833,13 @@ abstract class AppLocalizations {
   /// No description provided for @kindWordsAddTitle.
   ///
   /// In en, this message translates to:
-  /// **'New Kind Word'**
+  /// **'Add New Word'**
   String get kindWordsAddTitle;
 
   /// No description provided for @kindWordsAddHint.
   ///
   /// In en, this message translates to:
-  /// **'Write something kind for yourself...'**
+  /// **'Add your own affirmation...'**
   String get kindWordsAddHint;
 
   /// No description provided for @kindWordsAddCta.
@@ -857,7 +857,7 @@ abstract class AppLocalizations {
   /// No description provided for @kindWordsEmptyCustom.
   ///
   /// In en, this message translates to:
-  /// **'No custom kind words yet.\nTap + to add your first one 🌸'**
+  /// **'No custom words yet. Miu will use defaults.'**
   String get kindWordsEmptyCustom;
 
   /// No description provided for @notifKindWordsTitle.
@@ -883,6 +883,252 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Nothing here yet.'**
   String get emptyDefault;
+
+  /// No description provided for @themeNameFeminine.
+  ///
+  /// In en, this message translates to:
+  /// **'Warm & Soft'**
+  String get themeNameFeminine;
+
+  /// No description provided for @themeNameNeutral.
+  ///
+  /// In en, this message translates to:
+  /// **'Clean & Calm'**
+  String get themeNameNeutral;
+
+  /// No description provided for @themeDescFeminine.
+  ///
+  /// In en, this message translates to:
+  /// **'Cozy, playful, full of warmth 🌸'**
+  String get themeDescFeminine;
+
+  /// No description provided for @themeDescNeutral.
+  ///
+  /// In en, this message translates to:
+  /// **'Minimal, focused, no fuss.'**
+  String get themeDescNeutral;
+
+  /// No description provided for @step1SubtitleFeminine.
+  ///
+  /// In en, this message translates to:
+  /// **'Just pour it all out, no need to be tidy 🤍'**
+  String get step1SubtitleFeminine;
+
+  /// No description provided for @step1SubtitleNeutral.
+  ///
+  /// In en, this message translates to:
+  /// **'Write what\'s on your mind. No filter needed.'**
+  String get step1SubtitleNeutral;
+
+  /// No description provided for @step3CtaPrimaryFeminine.
+  ///
+  /// In en, this message translates to:
+  /// **'Take a breath & save 🤍'**
+  String get step3CtaPrimaryFeminine;
+
+  /// No description provided for @step3CtaPrimaryNeutral.
+  ///
+  /// In en, this message translates to:
+  /// **'Save entry'**
+  String get step3CtaPrimaryNeutral;
+
+  /// No description provided for @completionSubtitleFeminine.
+  ///
+  /// In en, this message translates to:
+  /// **'You did something small but meaningful today 🤍'**
+  String get completionSubtitleFeminine;
+
+  /// No description provided for @completionSubtitleNeutral.
+  ///
+  /// In en, this message translates to:
+  /// **'Session complete. Good work.'**
+  String get completionSubtitleNeutral;
+
+  /// No description provided for @loadingDefaultFeminine.
+  ///
+  /// In en, this message translates to:
+  /// **'Miu is listening, hang on...'**
+  String get loadingDefaultFeminine;
+
+  /// No description provided for @loadingDefaultNeutral.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving...'**
+  String get loadingDefaultNeutral;
+
+  /// No description provided for @homeEmptyStateFeminine.
+  ///
+  /// In en, this message translates to:
+  /// **'No entries today. That\'s okay — Miu is still here 🤍'**
+  String get homeEmptyStateFeminine;
+
+  /// No description provided for @homeEmptyStateNeutral.
+  ///
+  /// In en, this message translates to:
+  /// **'No entries today.'**
+  String get homeEmptyStateNeutral;
+
+  /// No description provided for @onboardingWelcomeSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'A safe space for your busy mind 🤍'**
+  String get onboardingWelcomeSubtitle;
+
+  /// No description provided for @onboardingNextButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue →'**
+  String get onboardingNextButton;
+
+  /// No description provided for @onboardingThemeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose your style'**
+  String get onboardingThemeTitle;
+
+  /// No description provided for @onboardingThemeSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick the vibe that feels right for you. You can change it anytime.'**
+  String get onboardingThemeSubtitle;
+
+  /// No description provided for @onboardingNameTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What should we call you?'**
+  String get onboardingNameTitle;
+
+  /// No description provided for @onboardingNameSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Just a nickname, keep it simple.'**
+  String get onboardingNameSubtitle;
+
+  /// No description provided for @onboardingFinishButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Let\'s go! ✨'**
+  String get onboardingFinishButton;
+
+  /// No description provided for @kindWordsCustomTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Words'**
+  String get kindWordsCustomTitle;
+
+  /// No description provided for @kindWordsManageTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Kind Words'**
+  String get kindWordsManageTitle;
+
+  /// No description provided for @homeGreetingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'hi, {name} 🤍'**
+  String homeGreetingTitle(String name);
+
+  /// No description provided for @homeGreetingQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'how was your day?'**
+  String get homeGreetingQuestion;
+
+  /// No description provided for @kw_v_01.
+  ///
+  /// In en, this message translates to:
+  /// **'It\'s okay if all you did today was survive. That\'s enough. 🤍'**
+  String get kw_v_01;
+
+  /// No description provided for @kw_v_02.
+  ///
+  /// In en, this message translates to:
+  /// **'Your feelings are valid. Don\'t rush to feel \"okay\" again.'**
+  String get kw_v_02;
+
+  /// No description provided for @kw_v_03.
+  ///
+  /// In en, this message translates to:
+  /// **'Miu is here to listen. You don\'t have to be perfect to share.'**
+  String get kw_v_03;
+
+  /// No description provided for @kw_v_04.
+  ///
+  /// In en, this message translates to:
+  /// **'Take a deep breath. The world can wait for you.'**
+  String get kw_v_04;
+
+  /// No description provided for @kw_v_05.
+  ///
+  /// In en, this message translates to:
+  /// **'If today feels heavy, remember — Miu will never judge you.'**
+  String get kw_v_05;
+
+  /// No description provided for @kw_g_01.
+  ///
+  /// In en, this message translates to:
+  /// **'One small step today is still progress. So proud of you!'**
+  String get kw_g_01;
+
+  /// No description provided for @kw_g_02.
+  ///
+  /// In en, this message translates to:
+  /// **'Whatever you\'re thinking, remember you are bigger than your thoughts.'**
+  String get kw_g_02;
+
+  /// No description provided for @kw_g_03.
+  ///
+  /// In en, this message translates to:
+  /// **'Feel the ground beneath your feet right now... you are safe here.'**
+  String get kw_g_03;
+
+  /// No description provided for @kw_g_04.
+  ///
+  /// In en, this message translates to:
+  /// **'Not everything you think is a fact. Let\'s untangle it slowly.'**
+  String get kw_g_04;
+
+  /// No description provided for @kw_g_05.
+  ///
+  /// In en, this message translates to:
+  /// **'Try to say one softer word to yourself today.'**
+  String get kw_g_05;
+
+  /// No description provided for @kw_w_01.
+  ///
+  /// In en, this message translates to:
+  /// **'Hiii! So happy to be with you again today. 🌸'**
+  String get kw_w_01;
+
+  /// No description provided for @kw_w_02.
+  ///
+  /// In en, this message translates to:
+  /// **'Miu is always here whenever you need space to be yourself.'**
+  String get kw_w_02;
+
+  /// No description provided for @kw_w_03.
+  ///
+  /// In en, this message translates to:
+  /// **'Don\'t forget to drink water. Your body needs care too. ✨'**
+  String get kw_w_03;
+
+  /// No description provided for @kw_w_04.
+  ///
+  /// In en, this message translates to:
+  /// **'Taking a break won\'t leave you behind, promise.'**
+  String get kw_w_04;
+
+  /// No description provided for @kw_w_05.
+  ///
+  /// In en, this message translates to:
+  /// **'You did great today, thank you for holding on. 🤍'**
+  String get kw_w_05;
+
+  /// No description provided for @featureComingSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'This feature is coming soon! ✨'**
+  String get featureComingSoon;
 }
 
 class _AppLocalizationsDelegate

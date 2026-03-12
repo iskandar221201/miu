@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:miu/core/theme/app_colors.dart';
-import 'package:miu/core/theme/app_text_styles.dart';
+import 'package:miu/core/theme/miu_theme.dart';
 import 'package:miu/features/daily_kind_words/providers/kind_words_provider.dart';
 import 'package:miu/features/daily_kind_words/models/kind_word_category.dart';
 
@@ -11,7 +10,8 @@ class KindWordsCard extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final wordAsync = ref.watch(todayKindWordProvider);
+    final theme = MiuTheme.of(context);
+    final wordAsync = ref.watch(todayKindWordProvider(context));
 
     return wordAsync.when(
       data: (word) {
@@ -19,13 +19,13 @@ class KindWordsCard extends ConsumerWidget {
           margin: const EdgeInsets.fromLTRB(20, 0, 20, 14),
           padding: const EdgeInsets.all(20),
           decoration: BoxDecoration(
-            gradient: const LinearGradient(
-              colors: [AppColors.butter, AppColors.lavender],
+            gradient: LinearGradient(
+              colors: [theme.primaryLight, theme.surfaceAlt],
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
             ),
             borderRadius: BorderRadius.circular(24),
-            border: Border.all(color: AppColors.honey, width: 2),
+            border: Border.all(color: theme.border, width: 2),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -34,9 +34,9 @@ class KindWordsCard extends ConsumerWidget {
               const SizedBox(height: 10),
               Text(
                 word.text,
-                style: AppTextStyles.bodyLarge.copyWith(
+                style: theme.bodyLarge.copyWith(
                   fontStyle: FontStyle.italic,
-                  color: AppColors.ink,
+                  color: theme.textPrimary,
                 ),
               ),
             ],
@@ -44,7 +44,7 @@ class KindWordsCard extends ConsumerWidget {
         );
       },
       loading: () => const SizedBox(height: 80),
-      error: (_, __) => const SizedBox(height: 80),
+      error: (err, stack) => const SizedBox(height: 80),
     );
   }
 }

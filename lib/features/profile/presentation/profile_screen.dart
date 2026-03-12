@@ -2,8 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hive/hive.dart';
-import 'package:miu/core/theme/app_colors.dart';
-import 'package:miu/core/theme/app_text_styles.dart';
+import 'package:miu/core/theme/miu_theme.dart';
 import 'package:miu/core/constants/app_constants.dart';
 import 'package:miu/core/extensions/context_ext.dart';
 import 'package:miu/features/profile/providers/profile_provider.dart';
@@ -42,8 +41,10 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final theme = MiuTheme.of(context);
+
     return Scaffold(
-      backgroundColor: AppColors.cream,
+      backgroundColor: theme.background,
       appBar: AppBar(title: Text(context.l10n.profileTitle)),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(24),
@@ -53,24 +54,21 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
             Container(
               padding: const EdgeInsets.all(20),
               decoration: BoxDecoration(
-                color: AppColors.warmWhite,
+                color: theme.surface,
                 borderRadius: BorderRadius.circular(24),
-                border: Border.all(color: AppColors.peach, width: 2),
+                border: Border.all(color: theme.surfaceAlt, width: 2),
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
-                    context.l10n.profileCallMe,
-                    style: AppTextStyles.labelBold,
-                  ),
+                  Text(context.l10n.profileCallMe, style: theme.labelBold),
                   const SizedBox(height: 12),
                   Row(
                     children: [
                       Expanded(
                         child: TextField(
                           controller: _nameCtrl,
-                          style: AppTextStyles.bodyLarge,
+                          style: theme.bodyLarge,
                           decoration: InputDecoration(
                             hintText: context.l10n.profileNameHint,
                             contentPadding: const EdgeInsets.symmetric(
@@ -90,7 +88,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                             vertical: 12,
                           ),
                           elevation: 0,
-                          backgroundColor: AppColors.rose,
+                          backgroundColor: theme.primaryLight,
                         ),
                         child: Text(context.l10n.profileSaveName),
                       ),
@@ -102,9 +100,15 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
             const SizedBox(height: 32),
             Text(
               context.l10n.profileSettingsSection,
-              style: AppTextStyles.caption.copyWith(fontSize: 12),
+              style: theme.caption.copyWith(fontSize: 12),
             ),
             const SizedBox(height: 16),
+            _SettingsTile(
+              icon: Icons.palette_outlined,
+              title: context.l10n.profileTheme,
+              subtitle: context.l10n.profileThemeSub,
+              onTap: () => context.push(AppRoutes.profileTheme),
+            ),
             _SettingsTile(
               icon: Icons.star_border_rounded,
               title: context.l10n.profileKindWords,
@@ -121,7 +125,11 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
               icon: Icons.lock_outline_rounded,
               title: context.l10n.profilePrivacy,
               subtitle: context.l10n.profilePrivacySub,
-              onTap: () {},
+              onTap: () {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(content: Text(context.l10n.featureComingSoon)),
+                );
+              },
               showArrow: false,
             ),
           ],
@@ -148,24 +156,23 @@ class _SettingsTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = MiuTheme.of(context);
+
     return ListTile(
       onTap: onTap,
       contentPadding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
       leading: Container(
         padding: const EdgeInsets.all(10),
         decoration: BoxDecoration(
-          color: AppColors.peach,
+          color: theme.surfaceAlt,
           borderRadius: BorderRadius.circular(12),
         ),
-        child: Icon(icon, color: AppColors.coral, size: 22),
+        child: Icon(icon, color: theme.primary, size: 22),
       ),
-      title: Text(title, style: AppTextStyles.labelBold.copyWith(fontSize: 15)),
-      subtitle: Text(
-        subtitle,
-        style: AppTextStyles.caption.copyWith(fontSize: 11),
-      ),
+      title: Text(title, style: theme.labelBold.copyWith(fontSize: 15)),
+      subtitle: Text(subtitle, style: theme.caption.copyWith(fontSize: 11)),
       trailing: showArrow
-          ? const Icon(Icons.chevron_right_rounded, color: AppColors.inkMuted)
+          ? Icon(Icons.chevron_right_rounded, color: theme.textMuted)
           : null,
     );
   }
