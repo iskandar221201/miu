@@ -1,0 +1,40 @@
+<svg width="200" height="200" viewBox="0 0 300 320" xmlns="http://www.w3.org/2000/svg">
+  <!-- 
+    Miu Mascot Logo v5.0 (Vibrant Edition)
+    - Colors: Blush (#FFCFBE) to Coral (#E8806E) for high-impact logo look.
+    - Path: Exact mathematical blob (60/40 vertical split).
+    - Style: Flat but vibrant.
+  -->
+
+  <defs>
+    <!-- 145deg angle simulated with diagonal vector -->
+    <linearGradient id="miuLogoGradient" x1="10%" y1="0%" x2="90%" y2="100%">
+      <stop offset="0%" style="stop-color:#FFCFBE;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#E8806E;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+
+  <!-- Ears (Layered behind) -->
+  <circle cx="70" cy="55" r="36" fill="url(#miuLogoGradient)" />
+  <circle cx="225" cy="58" r="28" fill="url(#miuLogoGradient)" />
+
+  <!-- Body (The Asymmetrical Blob) -->
+  <path d="M 20,216 
+           A 130,156 0 0 1 280,216 
+           A 130,104 0 0 1 20,216 Z" 
+        fill="url(#miuLogoGradient)" />
+
+  <!-- Face Design (High contrast for icon clarity) -->
+  <g transform="translate(150, 220)">
+    <!-- Simpler, more rounded eyes using Warm Red for contrast -->
+    <circle cx="-35" cy="-8" r="7" fill="#C95F4E" />
+    <circle cx="35" cy="-8" r="7" fill="#C95F4E" />
+    
+    <!-- Minimal feline nose/mouth -->
+    <path d="M-12,12 C-12,25 0,25 0,12 C0,25 12,25 12,12" 
+          fill="none" 
+          stroke="#C95F4E" 
+          stroke-width="6" 
+          stroke-linecap="round" />
+  </g>
+</svg>
