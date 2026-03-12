@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Miu — Brand Kit ✨</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,300;0,400;0,600;0,700;0,800;1,400;1,600&family=Quicksand:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --cream:       #FFF8F3;
+  --peach:       #FFE8DC;
+  --blush:       #FFCFBE;
+  --rose:        #F4A99A;
+  --coral:       #E8806E;
+  --warm-red:    #C95F4E;
+  --butter:      #FFF3D6;
+  --honey:       #FFDC8A;
+  --sage:        #D4E8D0;
+  --lavender:    #E8DEFF;
+  --sky:         #D6EEFF;
+  --ink:         #3D2B26;
+  --ink-soft:    #7A5650;
+  --ink-muted:   #B8958E;
+  --white:       #FFFCFA;
+}
+
+body {
+  background: var(--cream);
+  font-family: 'Nunito', sans-serif;
+  color: var(--ink);
+  min-height: 100vh;
+}
+
+/* ── HERO ── */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  padding: 80px 40px 60px;
+  background: var(--white);
+}
+
+/* floating blobs */
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  animation: float 6s ease-in-out infinite;
+}
+.blob-1 { width:280px;height:280px;background:rgba(255,207,190,0.35);top:-60px;left:-80px;animation-delay:0s; }
+.blob-2 { width:200px;height:200px;background:rgba(232,222,255,0.4);top:10%;right:-60px;animation-delay:1.5s; }
+.blob-3 { width:160px;height:160px;background:rgba(255,220,138,0.3);bottom:15%;left:5%;animation-delay:3s; }
+.blob-4 { width:120px;height:120px;background:rgba(214,238,255,0.4);bottom:20%;right:10%;animation-delay:2s; }
+
+.hero-badge {
+  background: var(--peach);
+  border: 2px solid var(--blush);
+  border-radius: 999px;
+  padding: 8px 20px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--coral);
+  text-transform: uppercase;
+  margin-bottom: 36px;
+  opacity: 0;
+  animation: popIn 0.6s 0.2s cubic-bezier(0.34,1.56,0.64,1) forwards;
+}
+
+/* mascot */
+.mascot {
+  width: 130px; height: 130px;
+  background: linear-gradient(145deg, var(--blush), var(--rose));
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  display: flex; align-items: center; justify-content: center;
+  position: relative;
+  margin-bottom: 28px;
+  box-shadow: 0 12px 36px rgba(232,128,110,0.3), 0 4px 12px rgba(232,128,110,0.2);
+  opacity: 0;
+  animation: popIn 0.7s 0.4s cubic-bezier(0.34,1.56,0.64,1) forwards;
+}
+
+.mascot::before, .mascot::after {
+  content: '';
+  position: absolute;
+  background: linear-gradient(145deg, var(--blush), var(--rose));
+  border-radius: 50%;
+}
+.mascot::before { width:36px;height:36px;top:-12px;left:16px; }
+.mascot::after  { width:28px;height:28px;top:-8px;right:20px; }
+
+.mascot-face { font-size: 52px; line-height:1; position:relative;z-index:1; }
+
+.hero-title {
+  font-family: 'Nunito', sans-serif;
+  font-size: clamp(80px, 16vw, 148px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  line-height: 0.9;
+  text-align: center;
+  opacity: 0;
+  animation: popIn 0.8s 0.5s cubic-bezier(0.34,1.56,0.64,1) forwards;
+}
+
+.hero-title .pop { color: var(--coral); }
+.hero-title .wobble { display:inline-block; animation: wobble 3s 2s ease-in-out infinite; }
+
+.hero-tagline {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--ink-soft);
+  margin-top: 20px;
+  text-align: center;
+  opacity: 0;
+  animation: popIn 0.7s 0.7s cubic-bezier(0.34,1.56,0.64,1) forwards;
+}
+
+.hero-tagline .highlight {
+  background: var(--honey);
+  border-radius: 8px;
+  padding: 0 6px;
+}
+
+.hero-sub {
+  margin-top: 12px;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--ink-muted);
+  opacity: 0;
+  animation: popIn 0.7s 0.9s cubic-bezier(0.34,1.56,0.64,1) forwards;
+}
+
+/* ── LAYOUT ── */
+.wrap { max-width: 1080px; margin: 0 auto; padding: 80px 48px; }
+
+.section-header {
+  display: flex; align-items: center; gap: 14px;
+  margin-bottom: 44px;
+}
+.section-pill {
+  background: var(--blush);
+  border-radius: 999px;
+  padding: 6px 16px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--warm-red);
+  flex-shrink: 0;
+}
+.section-title {
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--ink);
+}
+.section-line {
+  flex: 1; height: 2px;
+  background: linear-gradient(to right, var(--blush), transparent);
+  border-radius: 99px;
+}
+
+/* ── CARDS ── */
+.card {
+  background: var(--white);
+  border-radius: 28px;
+  padding: 36px 32px;
+  border: 2.5px solid var(--peach);
+  transition: transform 0.25s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.25s ease;
+}
+.card:hover {
+  transform: translateY(-6px) rotate(-0.5deg);
+  box-shadow: 0 20px 40px rgba(232,128,110,0.15);
+}
+
+.card-emoji { font-size: 36px; margin-bottom: 14px; display: block; }
+.card-title {
+  font-size: 20px; font-weight: 800;
+  color: var(--ink); margin-bottom: 10px;
+}
+.card-title .acc { color: var(--coral); }
+.card-body {
+  font-size: 13.5px; font-weight: 400;
+  color: var(--ink-soft); line-height: 1.75;
+}
+
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; }
+
+/* ── PALETTE ── */
+.swatch-row { display: grid; grid-template-columns: repeat(7,1fr); gap: 14px; margin-bottom: 36px; }
+.swatch { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.swatch-blob {
+  width: 100%; aspect-ratio: 1;
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  transition: transform 0.3s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.3s ease;
+  cursor: default;
+}
+.swatch:hover .swatch-blob {
+  transform: scale(1.12) rotate(-4deg);
+  box-shadow: 0 12px 28px rgba(201,95,78,0.22);
+}
+.swatch-name { font-size: 10px; font-weight: 700; color: var(--ink-soft); text-align:center; }
+.swatch-hex  { font-size: 9px;  font-weight: 400; color: var(--ink-muted); }
+
+.palette-note {
+  background: var(--butter);
+  border-radius: 20px;
+  padding: 24px 28px;
+  border: 2px solid var(--honey);
+  font-size: 13px; font-weight: 500; color: var(--ink-soft); line-height: 1.7;
+}
+.palette-note strong { color: var(--warm-red); }
+
+/* ── TYPOGRAPHY ── */
+.type-block {
+  background: var(--white);
+  border-radius: 28px;
+  overflow: hidden;
+  border: 2.5px solid var(--peach);
+}
+.type-row {
+  padding: 36px 40px;
+  border-bottom: 2px dashed var(--peach);
+}
+.type-row:last-child { border-bottom: none; }
+.type-label {
+  font-size: 10px; font-weight: 700; letter-spacing: 0.2em;
+  text-transform: uppercase; color: var(--rose);
+  margin-bottom: 14px; display:flex; align-items:center; gap:8px;
+}
+.type-label span { font-size:16px; }
+
+.t-display {
+  font-family: 'Nunito', sans-serif;
+  font-size: 52px; font-weight: 800;
+  color: var(--ink); line-height: 1.1;
+}
+.t-display .c { color: var(--coral); }
+
+.t-body {
+  font-family: 'Quicksand', sans-serif;
+  font-size: 16px; font-weight: 400;
+  color: var(--ink-soft); line-height: 1.85;
+}
+
+.t-ui {
+  font-family: 'Nunito', sans-serif;
+  font-size: 14px; font-weight: 600;
+  color: var(--ink-soft);
+  display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
+}
+
+.tag-pill {
+  background: var(--peach);
+  border: 2px solid var(--blush);
+  border-radius: 999px;
+  padding: 6px 16px;
+  font-size: 13px; font-weight: 700;
+  color: var(--warm-red);
+  transition: transform 0.2s cubic-bezier(0.34,1.56,0.64,1);
+  cursor: default;
+}
+.tag-pill:hover { transform: scale(1.08) rotate(-2deg); }
+.tag-pill.sage   { background:var(--sage);   border-color:#B8D8B4; color:#4A7A44; }
+.tag-pill.lav    { background:var(--lavender);border-color:#C4B0F0; color:#6B4DC9; }
+.tag-pill.sky    { background:var(--sky);    border-color:#A8D4F0; color:#2E6E9E; }
+.tag-pill.honey  { background:var(--butter); border-color:var(--honey); color:#8A6000; }
+
+/* ── LOGO VARIANTS ── */
+.logo-showcase {
+  display: grid; grid-template-columns: repeat(3,1fr);
+  gap: 3px; border-radius: 28px; overflow: hidden; background: var(--blush);
+  margin-bottom: 24px;
+}
+.lv { display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:56px 32px;min-height:220px; }
+.lv-a { background: var(--white); }
+.lv-b { background: var(--peach); }
+.lv-c { background: var(--coral); }
+
+.logo-bubble {
+  width: 72px; height: 72px;
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  display:flex;align-items:center;justify-content:center;
+  font-family: 'Nunito';
+  font-size: 30px; font-weight: 800;
+}
+.lb-warm { background:linear-gradient(145deg,var(--blush),var(--coral)); color:var(--white); box-shadow:0 8px 24px rgba(201,95,78,0.35); }
+.lb-white { background:var(--white); color:var(--coral); box-shadow:0 8px 24px rgba(0,0,0,0.12); }
+
+.logo-wm {
+  font-family:'Nunito'; font-weight:800; letter-spacing:-0.01em; color:var(--ink);
+}
+.logo-wm-lg { font-size:48px; }
+.logo-wm-sm { font-size:30px; }
+.lv-c .logo-wm { color:var(--white); }
+
+.lv-label {
+  font-size:10px;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;
+  color:var(--ink-muted);
+}
+.lv-c .lv-label { color:rgba(255,252,250,0.6); }
+
+/* ── VOICE ── */
+.voice-grid { display:grid;grid-template-columns:1fr 1fr;gap:16px; }
+.voice-card {
+  background:var(--white);border-radius:28px;padding:32px 28px;
+  border:2.5px solid var(--peach);
+}
+.voice-card-title {
+  font-size:18px;font-weight:800;color:var(--ink);margin-bottom:20px;
+  display:flex;align-items:center;gap:10px;
+}
+.voice-item {
+  display:flex;align-items:flex-start;gap:12px;margin-bottom:14px;
+  padding-bottom:14px;border-bottom:2px dashed var(--peach);
+}
+.voice-item:last-child { border-bottom:none;margin-bottom:0; }
+
+.vbadge {
+  border-radius:999px;padding:3px 10px;font-size:9px;font-weight:800;
+  letter-spacing:0.12em;text-transform:uppercase;white-space:nowrap;flex-shrink:0;margin-top:2px;
+}
+.vbadge-yes { background:rgba(212,232,208,0.8);color:#3E7A38; }
+.vbadge-no  { background:rgba(255,207,190,0.6);color:var(--warm-red); }
+.voice-text { font-size:13px;font-weight:500;color:var(--ink-soft);line-height:1.65; }
+
+/* ── MICROCOPY ── */
+.mc-list { display:flex;flex-direction:column;gap:12px; }
+.mc-item {
+  background:var(--white);border-radius:20px;padding:20px 28px;
+  border:2.5px solid var(--peach);
+  display:grid;grid-template-columns:110px 1fr;gap:20px;align-items:center;
+  transition:transform 0.2s cubic-bezier(0.34,1.56,0.64,1);
+}
+.mc-item:hover { transform:translateX(6px); }
+.mc-ctx {
+  font-size:10px;font-weight:800;letter-spacing:0.18em;text-transform:uppercase;
+  color:var(--rose);
+}
+.mc-copy {
+  font-size:15px;font-weight:600;color:var(--ink);line-height:1.5;
+}
+.mc-copy .em { color:var(--coral); }
+
+/* ── BUTTON SAMPLES ── */
+.btn-row { display:flex;flex-wrap:wrap;gap:12px;margin-top:28px; }
+.btn {
+  border-radius:999px;padding:14px 28px;font-family:'Nunito';
+  font-size:14px;font-weight:800;cursor:default;
+  transition:transform 0.2s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.2s;
+  border:none;
+}
+.btn:hover { transform:scale(1.06) translateY(-2px); }
+.btn-primary {
+  background:linear-gradient(135deg,var(--rose),var(--coral));
+  color:var(--white);
+  box-shadow:0 6px 20px rgba(201,95,78,0.35);
+}
+.btn-secondary {
+  background:var(--peach);color:var(--warm-red);
+  border:2.5px solid var(--blush);
+}
+.btn-ghost {
+  background:transparent;color:var(--coral);
+  border:2.5px solid var(--blush);
+}
+.btn-honey { background:var(--honey);color:#7A5000;border:2.5px solid #F0C850; }
+
+/* ── BREATHING PILL ── */
+.breathing-demo {
+  display:flex;flex-direction:column;align-items:center;
+  gap:16px;padding:48px;
+  background:linear-gradient(135deg,var(--peach),var(--lavender));
+  border-radius:28px;border:2.5px solid var(--blush);
+}
+.breath-circle {
+  width:80px;height:80px;border-radius:50%;
+  background:linear-gradient(145deg,var(--rose),var(--coral));
+  box-shadow:0 8px 24px rgba(201,95,78,0.3);
+  animation:breathe 4s ease-in-out infinite;
+  display:flex;align-items:center;justify-content:center;
+  font-size:32px;
+}
+.breathing-demo p {
+  font-size:14px;font-weight:700;color:var(--ink-soft);
+  text-align:center;
+}
+
+/* ── DIVIDER ── */
+.divider {
+  height:3px;
+  background:repeating-linear-gradient(90deg, var(--blush) 0, var(--blush) 8px, transparent 8px, transparent 16px);
+  margin:0 48px;opacity:0.6;
+}
+
+/* ── FOOTER ── */
+.footer {
+  text-align:center;padding:60px 40px 80px;
+}
+.footer-bubble {
+  display:inline-block;
+  background:linear-gradient(135deg,var(--rose),var(--coral));
+  border-radius:999px;padding:16px 40px;
+  font-size:14px;font-weight:800;color:var(--white);
+  box-shadow:0 8px 24px rgba(201,95,78,0.3);
+  margin-bottom:16px;
+  animation:float 3s ease-in-out infinite;
+}
+.footer p {
+  font-size:12px;font-weight:500;color:var(--ink-muted);
+  margin-top:12px;
+}
+
+/* ── ANIMATIONS ── */
+@keyframes popIn {
+  from { opacity:0;transform:scale(0.8) translateY(16px); }
+  to   { opacity:1;transform:scale(1) translateY(0); }
+}
+@keyframes float {
+  0%,100% { transform:translateY(0); }
+  50%      { transform:translateY(-12px); }
+}
+@keyframes wobble {
+  0%,100% { transform:rotate(0deg); }
+  20%     { transform:rotate(-4deg); }
+  40%     { transform:rotate(4deg); }
+  60%     { transform:rotate(-3deg); }
+  80%     { transform:rotate(3deg); }
+}
+@keyframes breathe {
+  0%,100% { transform:scale(1); }
+  50%      { transform:scale(1.4); }
+}
+
+@media(max-width:768px) {
+  .wrap { padding:60px 24px; }
+  .grid-2,.grid-3,.voice-grid,.logo-showcase { grid-template-columns:1fr; }
+  .swatch-row { grid-template-columns:repeat(4,1fr); }
+  .mc-item { grid-template-columns:1fr;gap:6px; }
+  .t-display { font-size:36px; }
+}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+  <div class="blob blob-4"></div>
+
+  <div class="hero-badge">✨ Brand Identity Kit v2.0</div>
+
+  <div class="mascot">
+    <span class="mascot-face">🐱</span>
+  </div>
+
+  <h1 class="hero-title">
+    M<span class="pop wobble">i</span>u
+  </h1>
+
+  <p class="hero-tagline">
+    ruang <span class="highlight">aman</span> buat pikiran yang lagi rame banget 🤍
+  </p>
+  <p class="hero-sub">Mood & Mind Journal · Digital Sanctuary</p>
+</div>
+
+<!-- NAMING -->
+<div class="wrap">
+  <div class="section-header">
+    <span class="section-pill">01</span>
+    <span class="section-title">Nama & Maknanya 🏷️</span>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <span class="card-emoji">💌</span>
+      <p class="card-title">Kenapa <span class="acc">"Miu"</span>?</p>
+      <p class="card-body">Pendek, gampang disebut, terasa kayak manggil teman deket. Secara bunyi terasa lembut banget — kayak bisikan, bukan teriakan. Cocok banget buat aplikasi yang jadi safe space. 🤫</p>
+    </div>
+    <div class="card">
+      <span class="card-emoji">📱</span>
+      <p class="card-title">Full Name: <span class="acc">Miu Journal</span></p>
+      <p class="card-body">Dipakai di App Store & konteks formal. "Journal" langsung kasih tau fungsinya tanpa perlu explanation panjang-panjang di listing. Simple & works!</p>
+    </div>
+    <div class="card">
+      <span class="card-emoji">🌙</span>
+      <p class="card-title">Tagline Utama</p>
+      <p class="card-body" style="font-size:15px;font-weight:700;color:var(--coral);margin-bottom:8px;">"biar pikiran kamu bisa napas dulu 🌸"</p>
+      <p class="card-body">Casual, terasa kayak ngomong ke temen — bukan slogan perusahaan. Metafora napas connect langsung ke fitur breathing guide Miu.</p>
+    </div>
+    <div class="card">
+      <span class="card-emoji">✨</span>
+      <p class="card-title">Tagline Alt (Campaign)</p>
+      <p class="card-body" style="font-size:15px;font-weight:700;color:var(--coral);margin-bottom:8px;">"rasain. hadapin. lepaskan. 🤍"</p>
+      <p class="card-body">Versi ringkas untuk onboarding atau splash screen. Tiga kata = tiga langkah Grounding Bridge, tanpa perlu disebut secara eksplisit.</p>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- COLOR PALETTE -->
+<div class="wrap">
+  <div class="section-header">
+    <span class="section-pill">02</span>
+    <span class="section-title">Color Palette 🎨</span>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="swatch-row">
+    <div class="swatch">
+      <div class="swatch-blob" style="background:#FFFCFA;border:2.5px solid #FFE8DC;"></div>
+      <p class="swatch-name">Milk White</p>
+      <p class="swatch-hex">#FFFCFA</p>
+    </div>
+    <div class="swatch">
+      <div class="swatch-blob" style="background:#FFE8DC;"></div>
+      <p class="swatch-name">Peachy</p>
+      <p class="swatch-hex">#FFE8DC</p>
+    </div>
+    <div class="swatch">
+      <div class="swatch-blob" style="background:#FFCFBE;"></div>
+      <p class="swatch-name">Blush</p>
+      <p class="swatch-hex">#FFCFBE</p>
+    </div>
+    <div class="swatch">
+      <div class="swatch-blob" style="background:#F4A99A;box-shadow:0 6px 16px rgba(244,169,154,0.4);"></div>
+      <p class="swatch-name">Rose ★</p>
+      <p class="swatch-hex">#F4A99A</p>
+    </div>
+    <div class="swatch">
+      <div class="swatch-blob" style="background:#E8806E;box-shadow:0 6px 16px rgba(232,128,110,0.4);"></div>
+      <p class="swatch-name">Coral ★</p>
+      <p class="swatch-hex">#E8806E</p>
+    </div>
+    <div class="swatch">
+      <div class="swatch-blob" style="background:#FFF3D6;border:2px solid #FFDC8A;"></div>
+      <p class="swatch-name">Butter</p>
+      <p class="swatch-hex">#FFF3D6</p>
+    </div>
+    <div class="swatch">
+      <div class="swatch-blob" style="background:#E8DEFF;"></div>
+      <p class="swatch-name">Lavender</p>
+      <p class="swatch-hex">#E8DEFF</p>
+    </div>
+  </div>
+
+  <div class="palette-note">
+    🎨 <strong>★ Rose & Coral</strong> adalah dua warna utama Miu — dipakai untuk CTA, icon aktif, dan semua elemen interaktif. &nbsp;
+    <strong>Peachy & Blush</strong> untuk background card. &nbsp;
+    <strong>Butter & Lavender</strong> sebagai accent warna moodboard — muncul di mood calendar dan tag kategori.
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- TYPOGRAPHY -->
+<div class="wrap">
+  <div class="section-header">
+    <span class="section-pill">03</span>
+    <span class="section-title">Typography ✍️</span>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="type-block">
+    <div class="type-row">
+      <p class="type-label"><span>🔤</span> Display / Heading — Nunito ExtraBold 800</p>
+      <p class="t-display">perasaan kamu <span class="c">valid</span> kok! 🤍</p>
+    </div>
+    <div class="type-row">
+      <p class="type-label"><span>📖</span> Body Text — Quicksand Regular</p>
+      <p class="t-body">Miu bukan aplikasi yang judging kamu. Di sini, nggak ada benar atau salah — cuma kamu, pikiranmu, dan ruang yang cukup aman untuk jujur sama diri sendiri. ✨</p>
+    </div>
+    <div class="type-row">
+      <p class="type-label"><span>🏷️</span> Tags & UI Labels — Nunito Bold (Pill Style)</p>
+      <div class="t-ui">
+        <span class="tag-pill">🏢 Work</span>
+        <span class="tag-pill">💕 Partner</span>
+        <span class="tag-pill sage">🌿 Health</span>
+        <span class="tag-pill lav">🧠 Self</span>
+        <span class="tag-pill sky">👨‍👩‍👧 Family</span>
+        <span class="tag-pill honey">✨ Other</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- LOGO VARIANTS -->
+<div class="wrap">
+  <div class="section-header">
+    <span class="section-pill">04</span>
+    <span class="section-title">Logo Variants 🐾</span>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="logo-showcase">
+    <div class="lv lv-a">
+      <div class="logo-bubble lb-warm">M</div>
+      <p class="logo-wm logo-wm-sm">miu</p>
+      <p class="lv-label">Icon + Wordmark · Light</p>
+    </div>
+    <div class="lv lv-b">
+      <p class="logo-wm logo-wm-lg">Miu ✨</p>
+      <p class="lv-label">Wordmark + Sparkle · Peach</p>
+    </div>
+    <div class="lv lv-c">
+      <div class="logo-bubble lb-white">M</div>
+      <p class="logo-wm logo-wm-sm">miu</p>
+      <p class="lv-label">Icon + Wordmark · Dark</p>
+    </div>
+  </div>
+
+  <div class="card" style="border-color:var(--honey);background:var(--butter);">
+    <span class="card-emoji">💡</span>
+    <p class="card-title">Logika Logo Miu</p>
+    <p class="card-body">
+      Shape icon-nya sengaja nggak dibuat lingkaran sempurna — melainkan <strong style="color:var(--coral);">rounded blob shape</strong> yang terasa organik dan "alive". Mirip kepala kucing yang menggemaskan. Huruf "M" di dalam tetap tegas karena itu identitas, tapi framing-nya playful. Nama "<strong style="color:var(--coral);">miu</strong>" ditulis lowercase di konteks casual (tombol, notif) dan <strong style="color:var(--coral);">Miu</strong> di konteks formal (splash screen, onboarding).
+    </p>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- TONE OF VOICE -->
+<div class="wrap">
+  <div class="section-header">
+    <span class="section-pill">05</span>
+    <span class="section-title">Tone of Voice 🗣️</span>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="voice-grid">
+    <div class="voice-card">
+      <p class="voice-card-title">💚 Miu ngomongnya gini...</p>
+      <div class="voice-item">
+        <span class="vbadge vbadge-yes">Yep!</span>
+        <p class="voice-text">Casual tapi tetap thoughtful — kayak teman SMA yang udah kenal kamu lama</p>
+      </div>
+      <div class="voice-item">
+        <span class="vbadge vbadge-yes">Yep!</span>
+        <p class="voice-text">Pakai sapaan "kamu" yang hangat, bukan "Anda" yang kaku</p>
+      </div>
+      <div class="voice-item">
+        <span class="vbadge vbadge-yes">Yep!</span>
+        <p class="voice-text">Sesekali pakai emoji untuk nambahin ekspresi — tapi nggak lebay</p>
+      </div>
+      <div class="voice-item">
+        <span class="vbadge vbadge-yes">Yep!</span>
+        <p class="voice-text">Validasi dulu sebelum nawarin langkah selanjutnya</p>
+      </div>
+    </div>
+    <div class="voice-card">
+      <p class="voice-card-title">🚫 Miu nggak pernah...</p>
+      <div class="voice-item">
+        <span class="vbadge vbadge-no">Nope</span>
+        <p class="voice-text">Toxic positivity macam "You got this!! 🎉🎉" — terasa hollow</p>
+      </div>
+      <div class="voice-item">
+        <span class="vbadge vbadge-no">Nope</span>
+        <p class="voice-text">Bahasa klinis atau kaku kayak "Silakan input data emosional Anda"</p>
+      </div>
+      <div class="voice-item">
+        <span class="vbadge vbadge-no">Nope</span>
+        <p class="voice-text">Nge-push atau bikin guilty kalau nggak buka aplikasi beberapa hari</p>
+      </div>
+      <div class="voice-item">
+        <span class="vbadge vbadge-no">Nope</span>
+        <p class="voice-text">Langsung kasih solusi tanpa dengerin dulu — itu tugasnya terapis, bukan Miu</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- MICROCOPY -->
+<div class="wrap">
+  <div class="section-header">
+    <span class="section-pill">06</span>
+    <span class="section-title">Microcopy Examples 💬</span>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="mc-list">
+    <div class="mc-item">
+      <p class="mc-ctx">Onboarding</p>
+      <p class="mc-copy">haii, aku Miu! 🐱 nggak ada yang baca ini selain kamu, janji deh.</p>
+    </div>
+    <div class="mc-item">
+      <p class="mc-ctx">Feeling Prompt</p>
+      <p class="mc-copy">lagi ngerasain apa nih? cerita aja dulu, nggak usah rapi 🌸</p>
+    </div>
+    <div class="mc-item">
+      <p class="mc-ctx">Fact Prompt</p>
+      <p class="mc-copy">oke sekarang... apa yang beneran kejadian? versi no-bumbu ya 🔍</p>
+    </div>
+    <div class="mc-item">
+      <p class="mc-ctx">Truth Check</p>
+      <p class="mc-copy">kalau dipikir lagi, perasaan kamu tadi didukung sama fakta yang kamu tulis? 🤔</p>
+    </div>
+    <div class="mc-item">
+      <p class="mc-ctx">Reframe</p>
+      <p class="mc-copy">tulis satu kalimat yang lebih baik hati ke dirimu sendiri... ✍️</p>
+    </div>
+    <div class="mc-item">
+      <p class="mc-ctx">Empty State</p>
+      <p class="mc-copy">belum ada cerita hari ini. nggak apa-apa — Miu tetap di sini kok 🤍</p>
+    </div>
+    <div class="mc-item">
+      <p class="mc-ctx">Loading</p>
+      <p class="mc-copy">Miu lagi baca ceritamu... bentar ya 🐾</p>
+    </div>
+    <div class="mc-item">
+      <p class="mc-ctx">Entry Saved</p>
+      <p class="mc-copy">disimpan! kamu hebat udah nulis hari ini 🎉✨</p>
+    </div>
+  </div>
+
+  <div class="btn-row">
+    <button class="btn btn-primary">tarik napas & simpan 🤍</button>
+    <button class="btn btn-secondary">selesai bercerita ✨</button>
+    <button class="btn btn-ghost">skip dulu deh</button>
+    <button class="btn btn-honey">lihat insight minggu ini 📊</button>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- BREATHING DEMO -->
+<div class="wrap">
+  <div class="section-header">
+    <span class="section-pill">07</span>
+    <span class="section-title">Micro-Interaction Preview 🌬️</span>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="breathing-demo">
+    <div class="breath-circle">🌸</div>
+    <p><strong>Breathing Guide Animation</strong><br>ikutin gerakannya ya — hirup... tahan... hembuskan 🌬️</p>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  <div class="footer-bubble">dibuat dengan 🤍 untuk pikiran yang lebih tenang</div>
+  <p>Project Miu — Brand Identity v2.0 · Full Cute Edition 🐾</p>
+  <p>semua warna, font, dan copy ini adalah panduan, bukan penjara. be free! ✨</p>
+</div>
+
+</body>
+</html>

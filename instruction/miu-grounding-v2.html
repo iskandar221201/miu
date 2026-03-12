@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Miu — Grounding Bridge</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,400;1,600&family=Quicksand:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --cream:    #FFF8F3;
+  --peach:    #FFE8DC;
+  --blush:    #FFCFBE;
+  --rose:     #F4A99A;
+  --coral:    #E8806E;
+  --warm-red: #C95F4E;
+  --butter:   #FFF3D6;
+  --honey:    #FFDC8A;
+  --lavender: #EDE6FF;
+  --lav-deep: #C4B0F0;
+  --sage:     #D4E8D0;
+  --sage-deep:#8DBF87;
+  --sky:      #D6EEFF;
+  --ink:      #3D2B26;
+  --ink-soft: #7A5650;
+  --ink-muted:#B8958E;
+  --white:    #FFFCFA;
+}
+
+body {
+  background: #EDE0D8;
+  font-family: 'Nunito', sans-serif;
+  color: var(--ink);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+}
+
+/* ─── PHONE ─── */
+.phone-wrap { display:flex; flex-direction:column; align-items:center; gap:16px; }
+
+.phone {
+  width: 390px; height: 780px;
+  background: var(--white);
+  border-radius: 52px;
+  overflow: hidden;
+  position: relative;
+  box-shadow:
+    0 0 0 2px #D4C4BC,
+    0 32px 80px rgba(61,43,38,0.28),
+    0 8px 24px rgba(61,43,38,0.12),
+    inset 0 1px 0 rgba(255,255,255,0.8);
+}
+
+.phone::before {
+  content:'';
+  position:absolute; top:14px; left:50%;
+  transform:translateX(-50%);
+  width:100px; height:30px;
+  background:var(--ink);
+  border-radius:20px;
+  z-index:100;
+}
+
+/* ─── SCREENS ─── */
+.screen {
+  position:absolute; inset:0;
+  display:flex; flex-direction:column;
+  overflow:hidden;
+  opacity:0; pointer-events:none;
+  transform:translateX(40px);
+  transition: opacity .38s cubic-bezier(.4,0,.2,1), transform .38s cubic-bezier(.4,0,.2,1);
+}
+.screen.active { opacity:1; pointer-events:all; transform:translateX(0); }
+.screen.exit   { opacity:0; transform:translateX(-40px); pointer-events:none; }
+
+/* ─── STATUS BAR ─── */
+.statusbar {
+  height:54px; padding:18px 28px 0;
+  display:flex; align-items:center; justify-content:space-between;
+  flex-shrink:0;
+  font-size:12px; font-weight:700; color:var(--ink-soft);
+}
+
+/* ─── SCROLL BODY ─── */
+.scroll-body {
+  flex:1; overflow-y:auto; overflow-x:hidden;
+  scrollbar-width:none; padding-bottom:110px;
+}
+.scroll-body::-webkit-scrollbar { display:none; }
+
+/* ─── BOTTOM NAV ─── */
+.bottom-nav {
+  position:absolute; bottom:0; left:0; right:0;
+  height:90px;
+  background:var(--white);
+  border-top:2.5px solid var(--peach);
+  display:flex; align-items:center; justify-content:space-around;
+  padding:0 16px 16px;
+  z-index:50;
+}
+
+.nav-item {
+  display:flex; flex-direction:column; align-items:center; gap:5px;
+  cursor:pointer; flex:1; padding:8px 4px;
+  border-radius:16px;
+  transition:transform .22s cubic-bezier(.34,1.56,.64,1), background .2s;
+  -webkit-tap-highlight-color: transparent;
+  user-select:none;
+}
+.nav-item:hover  { transform:translateY(-3px); }
+.nav-item:active { transform:scale(.94); }
+
+.nav-blob {
+  width:44px; height:44px;
+  display:flex; align-items:center; justify-content:center;
+  transition:background .2s, transform .22s cubic-bezier(.34,1.56,.64,1);
+}
+.nav-item.active .nav-blob { transform:scale(1.05); }
+
+.nav-label {
+  font-size:9px; font-weight:800; letter-spacing:.05em;
+  color:var(--ink-muted);
+  transition:color .2s;
+}
+.nav-item.active .nav-label { color:var(--coral); }
+
+/* ─── PROGRESS BAR ─── */
+.progress-bar { display:flex; gap:6px; padding:0 28px; margin-bottom:20px; flex-shrink:0; }
+.progress-dot { flex:1; height:5px; background:var(--peach); border-radius:99px; transition:background .3s; }
+.progress-dot.done   { background:var(--coral); }
+.progress-dot.active { background:var(--rose); }
+
+/* ─── SCREEN HEADER ─── */
+.screen-header { padding:16px 28px 14px; flex-shrink:0; }
+.back-btn {
+  display:flex; align-items:center; gap:6px;
+  font-size:13px; font-weight:700; color:var(--ink-muted);
+  cursor:pointer; margin-bottom:16px; width:fit-content;
+  transition:color .2s;
+  -webkit-tap-highlight-color:transparent;
+}
+.back-btn:hover { color:var(--coral); }
+
+.step-badge {
+  display:inline-flex; align-items:center; gap:8px;
+  background:var(--peach); border:2px solid var(--blush);
+  border-radius:999px; padding:6px 16px;
+  font-size:11px; font-weight:800; color:var(--warm-red);
+  letter-spacing:.08em; text-transform:uppercase; margin-bottom:10px;
+}
+.screen-title { font-size:26px; font-weight:800; color:var(--ink); line-height:1.2; margin-bottom:6px; }
+.screen-subtitle {
+  font-size:13px; font-weight:500; color:var(--ink-muted); line-height:1.6;
+  font-family:'Quicksand',sans-serif;
+}
+
+/* ─── INPUT CARD ─── */
+.input-card {
+  margin:0 20px 14px;
+  background:var(--cream); border:2.5px solid var(--peach);
+  border-radius:24px; padding:18px;
+  transition:border-color .2s, box-shadow .2s;
+}
+.input-card:focus-within { border-color:var(--rose); box-shadow:0 0 0 4px rgba(244,169,154,.15); }
+.input-prompt {
+  font-size:11px; font-weight:800; color:var(--rose);
+  letter-spacing:.08em; text-transform:uppercase; margin-bottom:10px;
+}
+textarea {
+  width:100%; border:none; background:transparent;
+  font-family:'Quicksand',sans-serif;
+  font-size:14px; font-weight:500; color:var(--ink); line-height:1.75;
+  resize:none; outline:none; min-height:110px;
+}
+textarea::placeholder { color:var(--ink-muted); font-style:italic; }
+
+/* ─── MOOD ROW ─── */
+.mood-label { font-size:12px; font-weight:700; color:var(--ink-soft); padding:0 28px; margin-bottom:10px; }
+.mood-row { display:flex; gap:10px; padding:0 20px; overflow-x:auto; scrollbar-width:none; margin-bottom:18px; }
+.mood-row::-webkit-scrollbar { display:none; }
+.mood-chip { display:flex; flex-direction:column; align-items:center; gap:6px; cursor:pointer; flex-shrink:0; }
+.mood-circle {
+  width:52px; height:52px; border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  font-size:22px; border:2.5px solid transparent;
+  transition:transform .25s cubic-bezier(.34,1.56,.64,1), border-color .2s, box-shadow .2s;
+}
+.mood-chip:hover .mood-circle { transform:scale(1.1); }
+.mood-chip.picked .mood-circle { border-color:var(--coral); box-shadow:0 4px 16px rgba(232,128,110,.35); transform:scale(1.15); }
+.mood-chip-label { font-size:10px; font-weight:700; color:var(--ink-muted); transition:color .2s; }
+.mood-chip.picked .mood-chip-label { color:var(--coral); }
+
+/* ─── TAGS ─── */
+.tag-label { font-size:12px; font-weight:700; color:var(--ink-soft); padding:0 28px; margin-bottom:10px; }
+.tag-row { display:flex; flex-wrap:wrap; gap:8px; padding:0 20px; margin-bottom:18px; }
+.tag-chip {
+  background:var(--peach); border:2px solid var(--blush);
+  border-radius:999px; padding:7px 16px;
+  font-size:12px; font-weight:700; color:var(--warm-red);
+  cursor:pointer;
+  transition:transform .2s cubic-bezier(.34,1.56,.64,1), background .2s, border-color .2s;
+  -webkit-tap-highlight-color:transparent;
+}
+.tag-chip:hover { transform:scale(1.05); }
+.tag-chip.picked { background:var(--coral); border-color:var(--warm-red); color:var(--white); transform:scale(1.05); }
+
+/* ─── CTA BUTTON ─── */
+.cta-wrap { padding:0 20px; margin-top:6px; }
+.cta-btn {
+  width:100%; border:none; outline:none; cursor:pointer;
+  background:linear-gradient(135deg,var(--rose),var(--coral)); color:var(--white);
+  font-family:'Nunito',sans-serif; font-size:15px; font-weight:800;
+  border-radius:999px; padding:17px 24px;
+  box-shadow:0 8px 24px rgba(232,128,110,.35);
+  transition:transform .2s cubic-bezier(.34,1.56,.64,1), box-shadow .2s;
+  display:flex; align-items:center; justify-content:center; gap:8px;
+  -webkit-tap-highlight-color:transparent;
+}
+.cta-btn:hover { transform:translateY(-3px); box-shadow:0 14px 32px rgba(232,128,110,.4); }
+.cta-btn:active { transform:scale(.97); }
+.cta-btn.secondary {
+  background:var(--white); color:var(--coral);
+  border:2.5px solid var(--blush); box-shadow:none; margin-top:10px;
+}
+.cta-btn.secondary:hover { box-shadow:0 4px 16px rgba(232,128,110,.12); }
+
+/* ─── MIRROR VIEW ─── */
+.mirror-wrap { padding:0 20px; margin-bottom:14px; }
+.mirror-card { border-radius:24px; overflow:hidden; border:2.5px solid var(--peach); }
+.mirror-half { padding:18px; }
+.mirror-half+.mirror-half { border-top:2.5px dashed var(--peach); }
+.mirror-tag { font-size:10px; font-weight:800; letter-spacing:.2em; text-transform:uppercase; margin-bottom:8px; display:flex; align-items:center; gap:6px; }
+.mt-feel { color:var(--coral); }
+.mt-fact  { color:var(--sage-deep); }
+.mirror-half.feel { background:#FFF3EF; }
+.mirror-half.fact { background:#F4FAF3; }
+.mirror-text { font-family:'Quicksand',sans-serif; font-size:13px; font-weight:500; color:var(--ink); line-height:1.7; font-style:italic; }
+
+/* ─── TRUTH CHECK ─── */
+.truth-q { margin:0 20px 14px; background:var(--lavender); border:2.5px solid var(--lav-deep); border-radius:24px; padding:18px; }
+.truth-q-label { font-size:11px; font-weight:800; color:#6B4DC9; letter-spacing:.08em; text-transform:uppercase; margin-bottom:10px; }
+.truth-q-text { font-size:14px; font-weight:700; color:var(--ink); line-height:1.5; margin-bottom:14px; }
+.truth-options { display:flex; gap:8px; }
+.truth-opt {
+  flex:1; background:var(--white); border:2.5px solid var(--lav-deep);
+  border-radius:14px; padding:11px 8px; text-align:center; cursor:pointer;
+  font-size:11px; font-weight:800; color:#6B4DC9;
+  transition:transform .2s cubic-bezier(.34,1.56,.64,1), background .2s, border-color .2s;
+  -webkit-tap-highlight-color:transparent;
+}
+.truth-opt:hover { transform:scale(1.04); }
+.truth-opt.picked { background:#6B4DC9; color:var(--white); border-color:#6B4DC9; transform:scale(1.06); }
+
+/* ─── REFRAME ─── */
+.reframe-wrap { margin:0 20px 14px; background:var(--butter); border:2.5px solid var(--honey); border-radius:24px; padding:18px; }
+.reframe-label { font-size:11px; font-weight:800; color:#8A6000; letter-spacing:.08em; text-transform:uppercase; margin-bottom:8px; }
+textarea.reframe-ta { min-height:72px; color:var(--ink); }
+textarea.reframe-ta::placeholder { color:#C8A860; }
+
+/* ─── COMPLETION ─── */
+.completion-bg {
+  flex:1;
+  background:linear-gradient(160deg,var(--peach) 0%,var(--lavender) 100%);
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  padding:40px 28px; text-align:center;
+}
+.completion-anim { font-size:72px; animation:celebrate .6s cubic-bezier(.34,1.56,.64,1) forwards; margin-bottom:24px; }
+.completion-title { font-size:28px; font-weight:800; color:var(--ink); line-height:1.2; margin-bottom:12px; }
+.completion-title span { color:var(--coral); }
+.completion-sub { font-family:'Quicksand',sans-serif; font-size:14px; font-weight:500; color:var(--ink-soft); line-height:1.7; margin-bottom:28px; }
+.streak-pill { background:var(--white); border:2.5px solid var(--honey); border-radius:999px; padding:10px 24px; font-size:13px; font-weight:700; color:#8A6000; margin-bottom:28px; display:flex; align-items:center; gap:8px; }
+
+/* ─── HOME ─── */
+.home-hero { padding:14px 28px 18px; display:flex; align-items:center; justify-content:space-between; }
+.home-greeting { font-size:22px; font-weight:800; color:var(--ink); }
+.home-greeting span { color:var(--coral); }
+.home-date { font-size:12px; font-weight:500; color:var(--ink-muted); margin-top:2px; }
+.avatar { width:44px; height:44px; background:linear-gradient(145deg,var(--blush),var(--coral)); border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:20px; }
+
+.home-mood-card {
+  margin:0 20px 14px;
+  background:linear-gradient(135deg,var(--peach),var(--blush));
+  border-radius:28px; padding:22px; border:2.5px solid var(--blush);
+  cursor:pointer;
+  transition:transform .25s cubic-bezier(.34,1.56,.64,1), box-shadow .25s;
+  -webkit-tap-highlight-color:transparent;
+}
+.home-mood-card:hover { transform:translateY(-4px); box-shadow:0 16px 36px rgba(232,128,110,.2); }
+.home-mood-eyebrow { font-size:10px; font-weight:800; letter-spacing:.2em; text-transform:uppercase; color:var(--warm-red); margin-bottom:8px; }
+.home-mood-title { font-size:19px; font-weight:800; color:var(--ink); margin-bottom:6px; }
+.home-mood-sub { font-size:12px; font-weight:500; color:var(--ink-soft); font-family:'Quicksand',sans-serif; line-height:1.6; }
+.home-start-btn {
+  margin-top:14px; background:var(--coral); color:var(--white);
+  border:none; border-radius:999px; padding:11px 22px;
+  font-family:'Nunito',sans-serif; font-size:13px; font-weight:800;
+  cursor:pointer; display:inline-flex; align-items:center; gap:6px;
+  transition:transform .2s; -webkit-tap-highlight-color:transparent;
+}
+.home-start-btn:hover { transform:scale(1.04); }
+
+.section-heading { font-size:14px; font-weight:800; color:var(--ink); padding:0 28px; margin-bottom:10px; display:flex; align-items:center; justify-content:space-between; }
+.see-all { font-size:11px; font-weight:700; color:var(--coral); cursor:pointer; }
+
+.cal-strip { display:flex; gap:6px; padding:0 20px; overflow-x:auto; scrollbar-width:none; margin-bottom:18px; }
+.cal-strip::-webkit-scrollbar { display:none; }
+.cal-day { display:flex; flex-direction:column; align-items:center; gap:5px; flex-shrink:0; }
+.cal-day-label { font-size:9px; font-weight:700; color:var(--ink-muted); }
+.cal-dot { width:30px; height:30px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:14px; border:2px solid transparent; }
+.cal-dot.today { border-color:var(--coral); }
+.cal-dot.empty { background:var(--peach); }
+
+.entry-card { margin:0 20px 10px; background:var(--white); border:2.5px solid var(--peach); border-radius:20px; padding:14px 16px; display:flex; align-items:center; gap:12px; }
+.entry-mood-dot { width:38px; height:38px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:18px; flex-shrink:0; }
+.entry-body { flex:1; }
+.entry-title { font-size:13px; font-weight:700; color:var(--ink); margin-bottom:2px; }
+.entry-meta  { font-size:11px; font-weight:500; color:var(--ink-muted); }
+.entry-tag { background:var(--peach); border-radius:999px; padding:3px 10px; font-size:10px; font-weight:700; color:var(--warm-red); }
+
+.divider-dash { height:2px; background:repeating-linear-gradient(90deg,var(--peach) 0,var(--peach) 6px,transparent 6px,transparent 12px); margin:2px 20px 14px; border-radius:99px; }
+
+.feeling-recap { margin:0 20px 14px; background:#FFF3EF; border:2.5px solid var(--blush); border-radius:24px; padding:16px 18px; }
+.feeling-recap-label { font-size:11px; font-weight:800; color:var(--rose); letter-spacing:.08em; text-transform:uppercase; margin-bottom:8px; }
+.feeling-recap-text { font-family:'Quicksand',sans-serif; font-size:13px; font-weight:500; color:var(--ink-soft); line-height:1.7; font-style:italic; }
+
+.flow-label { font-size:11px; font-weight:700; letter-spacing:.15em; text-transform:uppercase; color:var(--ink-soft); opacity:.6; }
+
+/* ─── INSIGHT SCREEN ─── */
+.insight-header { padding:16px 28px 20px; }
+.insight-title { font-size:24px; font-weight:800; color:var(--ink); }
+.insight-sub { font-size:13px; font-weight:500; color:var(--ink-muted); margin-top:4px; font-family:'Quicksand',sans-serif; }
+
+.insight-card { margin:0 20px 12px; background:var(--white); border:2.5px solid var(--peach); border-radius:24px; padding:20px; }
+.insight-card-label { font-size:10px; font-weight:800; letter-spacing:.18em; text-transform:uppercase; color:var(--rose); margin-bottom:12px; }
+.insight-card-stat { font-size:32px; font-weight:800; color:var(--ink); margin-bottom:4px; }
+.insight-card-stat span { color:var(--coral); }
+.insight-card-sub { font-size:12px; font-weight:500; color:var(--ink-muted); }
+
+.bar-chart { display:flex; flex-direction:column; gap:8px; }
+.bar-row { display:flex; align-items:center; gap:10px; }
+.bar-tag { font-size:11px; font-weight:700; color:var(--ink-soft); width:60px; flex-shrink:0; }
+.bar-track { flex:1; height:10px; background:var(--peach); border-radius:99px; overflow:hidden; }
+.bar-fill { height:100%; border-radius:99px; background:linear-gradient(90deg,var(--rose),var(--coral)); transition:width .6s cubic-bezier(.4,0,.2,1); }
+.bar-pct { font-size:11px; font-weight:700; color:var(--ink-muted); width:32px; text-align:right; flex-shrink:0; }
+
+/* ─── JURNAL SCREEN ─── */
+.journal-header { padding:16px 28px 20px; }
+.journal-title { font-size:24px; font-weight:800; color:var(--ink); }
+.journal-search {
+  margin:0 20px 14px;
+  background:var(--cream); border:2.5px solid var(--peach);
+  border-radius:999px; padding:12px 20px;
+  display:flex; align-items:center; gap:10px;
+  font-size:13px; font-weight:500; color:var(--ink-muted);
+}
+
+/* ─── PROFILE SCREEN ─── */
+.profile-header { padding:20px 28px; display:flex; align-items:center; gap:16px; }
+.profile-avatar { width:64px; height:64px; background:linear-gradient(145deg,var(--blush),var(--coral)); border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:30px; box-shadow:0 6px 20px rgba(232,128,110,.3); }
+.profile-name { font-size:20px; font-weight:800; color:var(--ink); }
+.profile-sub  { font-size:12px; font-weight:500; color:var(--ink-muted); margin-top:2px; }
+
+.profile-card { margin:0 20px 10px; background:var(--white); border:2.5px solid var(--peach); border-radius:20px; padding:16px 20px; display:flex; align-items:center; gap:14px; cursor:pointer; transition:transform .2s; }
+.profile-card:hover { transform:translateX(4px); }
+.profile-card-icon { width:40px; height:40px; border-radius:14px; background:var(--peach); display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+.profile-card-label { font-size:14px; font-weight:700; color:var(--ink); }
+.profile-card-sub   { font-size:11px; font-weight:500; color:var(--ink-muted); margin-top:2px; }
+
+/* ─── ANIMATIONS ─── */
+@keyframes celebrate {
+  0%   { transform:scale(0) rotate(-20deg); opacity:0; }
+  60%  { transform:scale(1.15) rotate(8deg); }
+  100% { transform:scale(1) rotate(0deg); opacity:1; }
+}
+@keyframes fadeUp {
+  from { opacity:0; transform:translateY(12px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+.fade-up { opacity:0; animation:fadeUp .45s ease forwards; }
+.d1 { animation-delay:.08s; } .d2 { animation-delay:.16s; }
+.d3 { animation-delay:.24s; } .d4 { animation-delay:.32s; }
+</style>
+</head>
+<body>
+<div class="phone-wrap">
+<div class="phone">
+
+<!-- ════════════════════ SCREEN: HOME ════════════════════ -->
+<div class="screen active" id="s-home">
+  <div class="statusbar"><span>09:41</span><span>●●●</span></div>
+  <div class="scroll-body">
+    <div class="home-hero fade-up">
+      <div>
+        <p class="home-greeting">haii, <span>Ara</span> 🤍</p>
+        <p class="home-date">Kamis, 12 Maret · bagaimana harimu?</p>
+      </div>
+      <div class="avatar">🐱</div>
+    </div>
+
+    <div class="home-mood-card fade-up d1" onclick="goFlow()">
+      <p class="home-mood-eyebrow">✨ grounding bridge</p>
+      <p class="home-mood-title">lagi penuh pikiran?<br>yuk kita urai pelan-pelan.</p>
+      <p class="home-mood-sub">3 langkah buat bedain perasaan dari fakta 🌸</p>
+      <button class="home-start-btn">mulai sekarang →</button>
+    </div>
+
+    <p class="section-heading fade-up d2"><span>mood minggu ini</span><span class="see-all">lihat semua</span></p>
+    <div class="cal-strip fade-up d2">
+      <div class="cal-day"><p class="cal-day-label">Sen</p><div class="cal-dot" style="background:#FFE8DC;">😊</div></div>
+      <div class="cal-day"><p class="cal-day-label">Sel</p><div class="cal-dot" style="background:#EDE6FF;">😔</div></div>
+      <div class="cal-day"><p class="cal-day-label">Rab</p><div class="cal-dot" style="background:#D4E8D0;">😌</div></div>
+      <div class="cal-day"><p class="cal-day-label">Kam</p><div class="cal-dot today empty"></div></div>
+      <div class="cal-day"><p class="cal-day-label">Jum</p><div class="cal-dot empty"></div></div>
+      <div class="cal-day"><p class="cal-day-label">Sab</p><div class="cal-dot empty"></div></div>
+      <div class="cal-day"><p class="cal-day-label">Min</p><div class="cal-dot empty"></div></div>
+    </div>
+
+    <div class="divider-dash"></div>
+    <p class="section-heading fade-up d3"><span>entri terakhir</span><span class="see-all">lihat semua</span></p>
+    <div class="entry-card fade-up d3">
+      <div class="entry-mood-dot" style="background:#EDE6FF;">😔</div>
+      <div class="entry-body"><p class="entry-title">ngerasa overwhelmed sama deadline</p><p class="entry-meta">Selasa, 10 Mar · 22:14</p></div>
+      <span class="entry-tag">🏢 Work</span>
+    </div>
+    <div class="entry-card fade-up d4">
+      <div class="entry-mood-dot" style="background:#D4E8D0;">😌</div>
+      <div class="entry-body"><p class="entry-title">hari ini lebih tenang dari biasanya</p><p class="entry-meta">Rabu, 11 Mar · 20:05</p></div>
+      <span class="entry-tag">🧠 Self</span>
+    </div>
+  </div>
+  <div class="bottom-nav">
+    <div class="nav-item active" onclick="showTab('home')">
+      <!-- home bloob icon -->
+      <div class="nav-blob">
+        <svg width="38" height="38" viewBox="0 0 38 38" fill="none">
+          <path d="M19 4C11 4 5 11 5 19C5 27 11 34 19 34C27 34 33 27 33 19C33 11 27 4 19 4Z" fill="#FFE8DC"/>
+          <path d="M10 20L19 12L28 20V29C28 29.6 27.6 30 27 30H22V24H16V30H11C10.4 30 10 29.6 10 29V20Z" fill="#E8806E"/>
+        </svg>
+      </div>
+      <p class="nav-label">Home</p>
+    </div>
+    <div class="nav-item" onclick="showTab('jurnal')">
+      <!-- book bloob icon -->
+      <div class="nav-blob">
+        <svg width="38" height="38" viewBox="0 0 38 38" fill="none">
+          <path d="M19 3C10 3 4 10 4 19C4 28 10 35 19 35C28 35 34 28 34 19C34 10 28 3 19 3Z" fill="#FFE8DC" opacity="0"/>
+          <rect x="9" y="9" width="20" height="20" rx="5" fill="#FFE8DC"/>
+          <path d="M9 14C9 11.2 11.2 9 14 9H19V29H14C11.2 29 9 26.8 9 24V14Z" fill="#FFCFBE"/>
+          <line x1="19" y1="9" x2="19" y2="29" stroke="#E8806E" stroke-width="1.5"/>
+          <line x1="14" y1="14" x2="17" y2="14" stroke="#E8806E" stroke-width="1.5" stroke-linecap="round"/>
+          <line x1="14" y1="18" x2="17" y2="18" stroke="#E8806E" stroke-width="1.5" stroke-linecap="round"/>
+          <line x1="21" y1="14" x2="26" y2="14" stroke="#E8806E" stroke-width="1.5" stroke-linecap="round"/>
+          <line x1="21" y1="18" x2="26" y2="18" stroke="#E8806E" stroke-width="1.5" stroke-linecap="round"/>
+          <line x1="21" y1="22" x2="24" y2="22" stroke="#E8806E" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <p class="nav-label">Jurnal</p>
+    </div>
+    <div class="nav-item" onclick="showTab('insight')">
+      <!-- chart bloob icon -->
+      <div class="nav-blob">
+        <svg width="38" height="38" viewBox="0 0 38 38" fill="none">
+          <rect x="8" y="8" width="22" height="22" rx="8" fill="#FFE8DC"/>
+          <rect x="12" y="20" width="4" height="8" rx="2" fill="#F4A99A"/>
+          <rect x="17" y="15" width="4" height="13" rx="2" fill="#E8806E"/>
+          <rect x="22" y="12" width="4" height="16" rx="2" fill="#C95F4E"/>
+        </svg>
+      </div>
+      <p class="nav-label">Insight</p>
+    </div>
+    <div class="nav-item" onclick="showTab('profil')">
+      <!-- person bloob icon -->
+      <div class="nav-blob">
+        <svg width="38" height="38" viewBox="0 0 38 38" fill="none">
+          <rect x="8" y="8" width="22" height="22" rx="8" fill="#FFE8DC"/>
+          <circle cx="19" cy="15" r="4" fill="#E8806E"/>
+          <path d="M11 28C11 23.6 14.6 20 19 20C23.4 20 27 23.6 27 28" stroke="#E8806E" stroke-width="2" stroke-linecap="round" fill="none"/>
+        </svg>
+      </div>
+      <p class="nav-label">Profil</p>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════ SCREEN: JURNAL ════════════════════ -->
+<div class="screen" id="s-jurnal">
+  <div class="statusbar"><span>09:41</span><span>●●●</span></div>
+  <div class="scroll-body">
+    <div class="journal-header">
+      <p class="journal-title">jurnal kamu 📖</p>
+      <p style="font-size:13px;font-weight:500;color:var(--ink-muted);margin-top:4px;font-family:'Quicksand',sans-serif;">semua ceritamu tersimpan aman di sini</p>
+    </div>
+    <div class="journal-search">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="7" cy="7" r="5" stroke="#B8958E" stroke-width="1.5"/><path d="M11 11L14 14" stroke="#B8958E" stroke-width="1.5" stroke-linecap="round"/></svg>
+      <span>cari entri...</span>
+    </div>
+    <p class="section-heading"><span>Maret 2026</span></p>
+    <div class="entry-card">
+      <div class="entry-mood-dot" style="background:#D4E8D0;">😌</div>
+      <div class="entry-body"><p class="entry-title">hari ini lebih tenang dari biasanya</p><p class="entry-meta">Rabu, 11 Mar · 20:05</p></div>
+      <span class="entry-tag">🧠 Self</span>
+    </div>
+    <div class="entry-card">
+      <div class="entry-mood-dot" style="background:#EDE6FF;">😔</div>
+      <div class="entry-body"><p class="entry-title">ngerasa overwhelmed sama deadline</p><p class="entry-meta">Selasa, 10 Mar · 22:14</p></div>
+      <span class="entry-tag">🏢 Work</span>
+    </div>
+    <div class="entry-card">
+      <div class="entry-mood-dot" style="background:#FFE8DC;">😊</div>
+      <div class="entry-body"><p class="entry-title">seneng banget hari ini, nggak tau kenapa</p><p class="entry-meta">Senin, 9 Mar · 19:30</p></div>
+      <span class="entry-tag">✨ Other</span>
+    </div>
+    <div class="entry-card">
+      <div class="entry-mood-dot" style="background:#FFCFBE;">😰</div>
+      <div class="entry-body"><p class="entry-title">overthinking soal presentasi besok</p><p class="entry-meta">Minggu, 8 Mar · 23:01</p></div>
+      <span class="entry-tag">🏢 Work</span>
+    </div>
+  </div>
+  <div class="bottom-nav">
+    <div class="nav-item" onclick="showTab('home')">
+      <div class="nav-blob"><svg width="38" height="38" viewBox="0 0 38 38" fill="none"><path d="M19 4C11 4 5 11 5 19C5 27 11 34 19 34C27 34 33 27 33 19C33 11 27 4 19 4Z" fill="#FFE8DC" opacity="0"/><rect x="8" y="8" width="22" height="22" rx="8" fill="#FFE8DC"/><path d="M10 20L19 12L28 20V29C28 29.6 27.6 30 27 30H22V24H16V30H11C10.4 30 10 29.6 10 29V20Z" fill="#E8806E"/></svg></div>
+      <p class="nav-label">Home</p>
+    </div>
+    <div class="nav-item active" onclick="showTab('jurnal')">
+      <div class="nav-blob"><svg width="38" height="38" viewBox="0 0 38 38" fill="none"><rect x="9" y="9" width="20" height="20" rx="5" fill="#FFCFBE"/><path d="M9 14C9 11.2 11.2 9 14 9H19V29H14C11.2 29 9 26.8 9 24V14Z" fill="#F4A99A"/><line x1="19" y1="9" x2="19" y2="29" stroke="#E8806E" stroke-width="1.5"/><line x1="14" y1="14" x2="17" y2="14" stroke="#E8806E" stroke-width="1.5" stroke-linecap="round"/><line x1="14" y1="18" x2="17" y2="18" stroke="#E8806E" stroke-width="1.5" stroke-linecap="round"/><line x1="21" y1="14" x2="26" y2="14" stroke="#E8806E" stroke-width="1.5" stroke-linecap="round"/><line x1="21" y1="18" x2="26" y2="18" stroke="#E8806E" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+      <p class="nav-label">Jurnal</p>
+    </div>
+    <div class="nav-item" onclick="showTab('insight')">
+      <div class="nav-blob"><svg width="38" height="38" viewBox="0 0 38 38" fill="none"><rect x="8" y="8" width="22" height="22" rx="8" fill="#FFE8DC"/><rect x="12" y="20" width="4" height="8" rx="2" fill="#F4A99A"/><rect x="17" y="15" width="4" height="13" rx="2" fill="#E8806E"/><rect x="22" y="12" width="4" height="16" rx="2" fill="#C95F4E"/></svg></div>
+      <p class="nav-label">Insight</p>
+    </div>
+    <div class="nav-item" onclick="showTab('profil')">
+      <div class="nav-blob"><svg width="38" height="38" viewBox="0 0 38 38" fill="none"><rect x="8" y="8" width="22" height="22" rx="8" fill="#FFE8DC"/><circle cx="19" cy="15" r="4" fill="#E8806E"/><path d="M11 28C11 23.6 14.6 20 19 20C23.4 20 27 23.6 27 28" stroke="#E8806E" stroke-width="2" stroke-linecap="round" fill="none"/></svg></div>
+      <p class="nav-label">Profil</p>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════ SCREEN: INSIGHT ════════════════════ -->
+<div class="screen" id="s-insight">
+  <div class="statusbar"><span>09:41</span><span>●●●</span></div>
+  <div class="scroll-body">
+    <div class="insight-header">
+      <p class="insight-title">insight kamu 📊</p>
+      <p class="insight-sub">berdasarkan data yang kamu input sendiri</p>
+    </div>
+    <div class="insight-card">
+      <p class="insight-card-label">🔥 streak</p>
+      <p class="insight-card-stat"><span>3</span> hari berturut-turut</p>
+      <p class="insight-card-sub">rekord terbaikmu: 7 hari 🏆</p>
+    </div>
+    <div class="insight-card">
+      <p class="insight-card-label">📊 pemicu emosi bulan ini</p>
+      <div class="bar-chart">
+        <div class="bar-row"><p class="bar-tag">🏢 Work</p><div class="bar-track"><div class="bar-fill" style="width:80%"></div></div><p class="bar-pct">80%</p></div>
+        <div class="bar-row"><p class="bar-tag">🧠 Self</p><div class="bar-track"><div class="bar-fill" style="width:55%;background:linear-gradient(90deg,#C4B0F0,#9B7FE8)"></div></div><p class="bar-pct">55%</p></div>
+        <div class="bar-row"><p class="bar-tag">💕 Partner</p><div class="bar-track"><div class="bar-fill" style="width:30%;background:linear-gradient(90deg,#FFCFBE,#F4A99A)"></div></div><p class="bar-pct">30%</p></div>
+        <div class="bar-row"><p class="bar-tag">🌿 Health</p><div class="bar-track"><div class="bar-fill" style="width:20%;background:linear-gradient(90deg,#B8E0B4,#8DBF87)"></div></div><p class="bar-pct">20%</p></div>
+      </div>
+    </div>
+    <div class="insight-card">
+      <p class="insight-card-label">😌 mood terbanyak minggu ini</p>
+      <p class="insight-card-stat"><span>😌</span> tenang</p>
+      <p class="insight-card-sub">3 dari 7 hari kamu ngerasa lebih grounded 🌸</p>
+    </div>
+  </div>
+  <div class="bottom-nav">
+    <div class="nav-item" onclick="showTab('home')"><div class="nav-blob"><svg width="38" height="38" viewBox="0 0 38 38" fill="none"><rect x="8" y="8" width="22" height="22" rx="8" fill="#FFE8DC"/><path d="M10 20L19 12L28 20V29C28 29.6 27.6 30 27 30H22V24H16V30H11C10.4 30 10 29.6 10 29V20Z" fill="#E8806E"/></svg></div><p class="nav-label">Home</p></div>
+    <div class="nav-item" onclick="showTab('jurnal')"><div class="nav-blob"><svg width="38" height="38" viewBox="0 0 38 38" fill="none"><rect x="9" y="9" width="20" height="20" rx="5" fill="#FFE8DC"/><path d="M9 14C9 11.2 11.2 9 14 9H19V29H14C11.2 29 9 26.8 9 24V14Z" fill="#FFCFBE"/><line x1="19" y1="9" x2="19" y2="29" stroke="#E8806E" stroke-width="1.5"/><line x1="14" y1="14" x2="17" y2="14" stroke="#E8806E" stroke-width="1.5" stroke-linecap="round"/><line x1="21" y1="14" x2="26" y2="14" stroke="#E8806E" stroke-width="1.5" stroke-linecap="round"/></svg></div><p class="nav-label">Jurnal</p></div>
+    <div class="nav-item active" onclick="showTab('insight')"><div class="nav-blob"><svg width="38" height="38" viewBox="0 0 38 38" fill="none"><rect x="8" y="8" width="22" height="22" rx="8" fill="#FFCFBE"/><rect x="12" y="20" width="4" height="8" rx="2" fill="#F4A99A"/><rect x="17" y="15" width="4" height="13" rx="2" fill="#E8806E"/><rect x="22" y="12" width="4" height="16" rx="2" fill="#C95F4E"/></svg></div><p class="nav-label">Insight</p></div>
+    <div class="nav-item" onclick="showTab('profil')"><div class="nav-blob"><svg width="38" height="38" viewBox="0 0 38 38" fill="none"><rect x="8" y="8" width="22" height="22" rx="8" fill="#FFE8DC"/><circle cx="19" cy="15" r="4" fill="#E8806E"/><path d="M11 28C11 23.6 14.6 20 19 20C23.4 20 27 23.6 27 28" stroke="#E8806E" stroke-width="2" stroke-linecap="round" fill="none"/></svg></div><p class="nav-label">Profil</p></div>
+  </div>
+</div>
+
+<!-- ════════════════════ SCREEN: PROFIL ════════════════════ -->
+<div class="screen" id="s-profil">
+  <div class="statusbar"><span>09:41</span><span>●●●</span></div>
+  <div class="scroll-body">
+    <div class="profile-header">
+      <div class="profile-avatar">🐱</div>
+      <div><p class="profile-name">Ara</p><p class="profile-sub">member sejak Jan 2026 · 12 entri</p></div>
+    </div>
+    <div class="divider-dash"></div>
+    <div class="profile-card">
+      <div class="profile-card-icon"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><circle cx="11" cy="8" r="4" fill="#E8806E"/><path d="M3 19C3 14.6 6.6 11 11 11C15.4 11 19 14.6 19 19" stroke="#E8806E" stroke-width="1.8" stroke-linecap="round" fill="none"/></svg></div>
+      <div><p class="profile-card-label">edit profil</p><p class="profile-card-sub">nama, foto, preferensi</p></div>
+    </div>
+    <div class="profile-card">
+      <div class="profile-card-icon"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><rect x="3" y="5" width="16" height="12" rx="3" stroke="#E8806E" stroke-width="1.8" fill="none"/><path d="M3 9H19" stroke="#E8806E" stroke-width="1.8"/><circle cx="11" cy="14" r="1.5" fill="#E8806E"/></svg></div>
+      <div><p class="profile-card-label">privasi & keamanan</p><p class="profile-card-sub">PIN, backup, hapus data</p></div>
+    </div>
+    <div class="profile-card">
+      <div class="profile-card-icon"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><circle cx="11" cy="11" r="8" stroke="#E8806E" stroke-width="1.8" fill="none"/><path d="M11 7V11L14 13" stroke="#E8806E" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+      <div><p class="profile-card-label">pengingat harian</p><p class="profile-card-sub">atur notifikasi jurnal</p></div>
+    </div>
+    <div class="profile-card">
+      <div class="profile-card-icon"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M11 3L13.4 8.2L19 9L15 13L16 18.5L11 16L6 18.5L7 13L3 9L8.6 8.2L11 3Z" fill="#FFDC8A" stroke="#E8806E" stroke-width="1.5" stroke-linejoin="round"/></svg></div>
+      <div><p class="profile-card-label">tema & tampilan</p><p class="profile-card-sub">warna, font, ikon</p></div>
+    </div>
+  </div>
+  <div class="bottom-nav">
+    <div class="nav-item" onclick="showTab('home')"><div class="nav-blob"><svg width="38" height="38" viewBox="0 0 38 38" fill="none"><rect x="8" y="8" width="22" height="22" rx="8" fill="#FFE8DC"/><path d="M10 20L19 12L28 20V29C28 29.6 27.6 30 27 30H22V24H16V30H11C10.4 30 10 29.6 10 29V20Z" fill="#E8806E"/></svg></div><p class="nav-label">Home</p></div>
+    <div class="nav-item" onclick="showTab('jurnal')"><div class="nav-blob"><svg width="38" height="38" viewBox="0 0 38 38" fill="none"><rect x="9" y="9" width="20" height="20" rx="5" fill="#FFE8DC"/><path d="M9 14C9 11.2 11.2 9 14 9H19V29H14C11.2 29 9 26.8 9 24V14Z" fill="#FFCFBE"/><line x1="19" y1="9" x2="19" y2="29" stroke="#E8806E" stroke-width="1.5"/><line x1="14" y1="14" x2="17" y2="14" stroke="#E8806E" stroke-width="1.5" stroke-linecap="round"/><line x1="21" y1="14" x2="26" y2="14" stroke="#E8806E" stroke-width="1.5" stroke-linecap="round"/></svg></div><p class="nav-label">Jurnal</p></div>
+    <div class="nav-item" onclick="showTab('insight')"><div class="nav-blob"><svg width="38" height="38" viewBox="0 0 38 38" fill="none"><rect x="8" y="8" width="22" height="22" rx="8" fill="#FFE8DC"/><rect x="12" y="20" width="4" height="8" rx="2" fill="#F4A99A"/><rect x="17" y="15" width="4" height="13" rx="2" fill="#E8806E"/><rect x="22" y="12" width="4" height="16" rx="2" fill="#C95F4E"/></svg></div><p class="nav-label">Insight</p></div>
+    <div class="nav-item active" onclick="showTab('profil')"><div class="nav-blob"><svg width="38" height="38" viewBox="0 0 38 38" fill="none"><rect x="8" y="8" width="22" height="22" rx="8" fill="#FFCFBE"/><circle cx="19" cy="15" r="4" fill="#E8806E"/><path d="M11 28C11 23.6 14.6 20 19 20C23.4 20 27 23.6 27 28" stroke="#E8806E" stroke-width="2" stroke-linecap="round" fill="none"/></svg></div><p class="nav-label">Profil</p></div>
+  </div>
+</div>
+
+<!-- ════════════════════ FLOW: STEP 1 ════════════════════ -->
+<div class="screen" id="s1">
+  <div class="statusbar"><span>09:42</span><span>●●●</span></div>
+  <div class="screen-header">
+    <div class="back-btn" onclick="showTab('home')">← kembali</div>
+    <div class="progress-bar"><div class="progress-dot active"></div><div class="progress-dot"></div><div class="progress-dot"></div></div>
+    <div class="step-badge">☁️ Step 1 · Feeling Layer</div>
+    <p class="screen-title">lagi ngerasain apa?</p>
+    <p class="screen-subtitle">ceritain aja dulu, nggak perlu rapi 🤍</p>
+  </div>
+  <div class="scroll-body">
+    <p class="mood-label">🎨 pilih mood kamu sekarang</p>
+    <div class="mood-row">
+      <div class="mood-chip" onclick="pickMood(this)"><div class="mood-circle" style="background:#FFF3D6;">😰</div><p class="mood-chip-label">cemas</p></div>
+      <div class="mood-chip" onclick="pickMood(this)"><div class="mood-circle" style="background:#EDE6FF;">😔</div><p class="mood-chip-label">sedih</p></div>
+      <div class="mood-chip" onclick="pickMood(this)"><div class="mood-circle" style="background:#FFE8DC;">😤</div><p class="mood-chip-label">kesal</p></div>
+      <div class="mood-chip" onclick="pickMood(this)"><div class="mood-circle" style="background:#D6EEFF;">😶</div><p class="mood-chip-label">kosong</p></div>
+      <div class="mood-chip" onclick="pickMood(this)"><div class="mood-circle" style="background:#FFE8DC;">😟</div><p class="mood-chip-label">khawatir</p></div>
+      <div class="mood-chip" onclick="pickMood(this)"><div class="mood-circle" style="background:#FFCFBE;">😩</div><p class="mood-chip-label">lelah</p></div>
+    </div>
+    <div class="input-card">
+      <p class="input-prompt">✍️ curhat bebas</p>
+      <textarea id="feelingText" placeholder="aku ngerasa... kayaknya gara-gara... dan itu bikin aku..."></textarea>
+    </div>
+    <div class="cta-wrap">
+      <button class="cta-btn" onclick="goStep(2)">lanjut ke fakta → 🔍</button>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════ FLOW: STEP 2 ════════════════════ -->
+<div class="screen" id="s2">
+  <div class="statusbar"><span>09:45</span><span>●●●</span></div>
+  <div class="screen-header">
+    <div class="back-btn" onclick="goStep(1)">← kembali</div>
+    <div class="progress-bar"><div class="progress-dot done"></div><div class="progress-dot active"></div><div class="progress-dot"></div></div>
+    <div class="step-badge">⚓ Step 2 · Fact Bridge</div>
+    <p class="screen-title">oke, sekarang<br>faktanya gimana?</p>
+    <p class="screen-subtitle">versi no-bumbu ya 🔍</p>
+  </div>
+  <div class="scroll-body">
+    <div class="feeling-recap">
+      <p class="feeling-recap-label">☁️ perasaanmu tadi</p>
+      <p class="feeling-recap-text" id="feelingRecap">aku ngerasa cemas banget nggak jelas...</p>
+    </div>
+    <div class="input-card">
+      <p class="input-prompt">📌 fakta objektif</p>
+      <textarea id="factText" placeholder="yang beneran terjadi adalah..."></textarea>
+    </div>
+    <p class="tag-label">🏷️ kategori pemicu (max 3)</p>
+    <div class="tag-row">
+      <span class="tag-chip" onclick="pickTag(this)">🏢 Work</span>
+      <span class="tag-chip" onclick="pickTag(this)">💕 Partner</span>
+      <span class="tag-chip" onclick="pickTag(this)">👨‍👩‍👧 Family</span>
+      <span class="tag-chip" onclick="pickTag(this)">🌿 Health</span>
+      <span class="tag-chip" onclick="pickTag(this)">🧠 Self</span>
+      <span class="tag-chip" onclick="pickTag(this)">✨ Other</span>
+    </div>
+    <div class="cta-wrap">
+      <button class="cta-btn" onclick="goStep(3)">lihat kontrasnya → ⚖️</button>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════ FLOW: STEP 3 ════════════════════ -->
+<div class="screen" id="s3">
+  <div class="statusbar"><span>09:50</span><span>●●●</span></div>
+  <div class="screen-header">
+    <div class="back-btn" onclick="goStep(2)">← kembali</div>
+    <div class="progress-bar"><div class="progress-dot done"></div><div class="progress-dot done"></div><div class="progress-dot active"></div></div>
+    <div class="step-badge">⚖️ Step 3 · Clarity Synthesis</div>
+    <p class="screen-title">lihat dua sisi<br>kamu yuk 🤍</p>
+    <p class="screen-subtitle">nggak ada yang salah di sini</p>
+  </div>
+  <div class="scroll-body">
+    <div class="mirror-wrap">
+      <div class="mirror-card">
+        <div class="mirror-half feel">
+          <p class="mirror-tag mt-feel">☁️ yang kamu rasakan</p>
+          <p class="mirror-text" id="mirrorFeel">aku ngerasa cemas banget nggak jelas...</p>
+        </div>
+        <div class="mirror-half fact" style="background:#F4FAF3;">
+          <p class="mirror-tag mt-fact">📌 yang beneran terjadi</p>
+          <p class="mirror-text" id="mirrorFact">meeting tadi lancar, deadline masih 3 hari lagi.</p>
+        </div>
+      </div>
+    </div>
+    <div class="truth-q">
+      <p class="truth-q-label">🔮 truth check</p>
+      <p class="truth-q-text">perasaan kamu tadi didukung sama fakta yang kamu tulis?</p>
+      <div class="truth-options">
+        <div class="truth-opt" onclick="pickTruth(this)">ya, banget</div>
+        <div class="truth-opt" onclick="pickTruth(this)">sebagian</div>
+        <div class="truth-opt" onclick="pickTruth(this)">nggak terlalu</div>
+      </div>
+    </div>
+    <div class="reframe-wrap">
+      <p class="reframe-label">✨ kalimat yang lebih baik hati</p>
+      <textarea class="reframe-ta" placeholder="versi pikiran yang lebih adil untuk dirimu..."></textarea>
+    </div>
+    <div class="cta-wrap">
+      <button class="cta-btn" onclick="goStep(4)">tarik napas & simpan 🤍</button>
+      <button class="cta-btn secondary" onclick="goStep(4)">tambah micro-poetry dulu ✍️</button>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════ FLOW: DONE ════════════════════ -->
+<div class="screen" id="s4">
+  <div class="statusbar" style="position:relative;z-index:2;"><span>09:53</span><span>●●●</span></div>
+  <div class="completion-bg">
+    <div class="completion-anim" id="celebEmoji">🎉</div>
+    <p class="completion-title">selesai bercerita,<br><span>Ara!</span></p>
+    <p class="completion-sub">kamu udah ngelakuin sesuatu yang kecil tapi berarti buat dirimu sendiri hari ini 🤍</p>
+    <div class="streak-pill">🔥 3 hari berturut-turut!</div>
+    <button class="cta-btn" style="width:100%;max-width:280px;" onclick="showTab('home')">kembali ke home 🏠</button>
+  </div>
+</div>
+
+</div><!-- end .phone -->
+<p class="flow-label">tap kartu atau nav untuk berpindah screen</p>
+</div>
+
+<script>
+// ── STATE ──────────────────────────────────────────────
+const TAB_SCREENS = { home:'s-home', jurnal:'s-jurnal', insight:'s-insight', profil:'s-profil' };
+let currentId = 's-home';
+
+// ── CORE TRANSITION ───────────────────────────────────
+function transitionTo(nextId, direction) {
+  const from = document.getElementById(currentId);
+  const to   = document.getElementById(nextId);
+  if (!to || from === to) return;
+
+  const outX = direction === 'forward' ? '-40px' : '40px';
+  const inX  = direction === 'forward' ? '40px'  : '-40px';
+
+  from.classList.remove('active');
+  from.style.opacity   = '0';
+  from.style.transform = `translateX(${outX})`;
+  setTimeout(() => { from.style.opacity=''; from.style.transform=''; }, 420);
+
+  to.style.opacity   = '0';
+  to.style.transform = `translateX(${inX})`;
+  to.classList.add('active');
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    to.style.transform = 'translateX(0)';
+    to.style.opacity   = '1';
+  }));
+
+  currentId = nextId;
+}
+
+// ── TAB NAVIGATION ────────────────────────────────────
+function showTab(tab) {
+  const nextId = TAB_SCREENS[tab];
+  if (!nextId) return;
+  transitionTo(nextId, 'none');
+
+  // update active state on ALL nav bars
+  document.querySelectorAll('.nav-item').forEach(el => {
+    el.classList.remove('active');
+  });
+  // mark the tapped tab active in ALL navbars
+  document.querySelectorAll('.nav-item').forEach(el => {
+    if (el.getAttribute('onclick') === `showTab('${tab}')`) {
+      el.classList.add('active');
+    }
+  });
+}
+
+// ── FLOW NAVIGATION ───────────────────────────────────
+function goFlow() { transitionTo('s1', 'forward'); }
+
+function goStep(n) {
+  // sync mirror
+  if (n === 3) {
+    const ft = document.getElementById('feelingText').value.trim();
+    const fc = document.getElementById('factText').value.trim();
+    document.getElementById('feelingRecap').textContent = ft || 'aku ngerasa cemas banget nggak jelas...';
+    document.getElementById('mirrorFeel').textContent   = ft || 'aku ngerasa cemas banget nggak jelas...';
+    document.getElementById('mirrorFact').textContent   = fc || 'meeting tadi lancar, deadline masih 3 hari lagi.';
+  }
+  if (n === 4) {
+    const emojis = ['🎉','🌸','✨','🎊','💫','🤍','🌟'];
+    document.getElementById('celebEmoji').textContent = emojis[Math.floor(Math.random()*emojis.length)];
+  }
+  const dir = n > parseInt(currentId.replace('s','')) ? 'forward' : 'back';
+  transitionTo('s'+n, dir);
+}
+
+// ── INTERACTIONS ──────────────────────────────────────
+function pickMood(el) {
+  document.querySelectorAll('.mood-chip').forEach(c => c.classList.remove('picked'));
+  el.classList.add('picked');
+}
+function pickTag(el) {
+  const picked = document.querySelectorAll('.tag-chip.picked');
+  if (picked.length >= 3 && !el.classList.contains('picked')) return;
+  el.classList.toggle('picked');
+}
+function pickTruth(el) {
+  document.querySelectorAll('.truth-opt').forEach(o => o.classList.remove('picked'));
+  el.classList.add('picked');
+}
+</script>
+</body>
+</html>

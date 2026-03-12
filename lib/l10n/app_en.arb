@@ -1,0 +1,190 @@
+{
+  "@@locale": "en",
+
+  "@@last_modified": "2026-03-12",
+
+  "appName": "Miu Journal",
+
+  "generalSave": "Save",
+  "generalCancel": "Cancel",
+  "generalDelete": "Delete",
+  "generalBack": "Back",
+  "generalDone": "Done",
+  "generalLoading": "Loading...",
+
+  "navHome": "Home",
+  "navJournal": "Journal",
+  "navInsight": "Insight",
+  "navProfile": "Profile",
+
+  "homeGreeting": "Hey, {name} 🤍",
+  "@homeGreeting": {
+    "description": "Greeting on home screen with user name",
+    "placeholders": {
+      "name": { "type": "String", "example": "Ara" }
+    }
+  },
+
+  "homeDate": "{date}",
+  "@homeDate": {
+    "description": "Current date display on home screen",
+    "placeholders": {
+      "date": { "type": "String" }
+    }
+  },
+
+  "homeGroundingEyebrow": "✨ clarity bridge",
+  "homeGroundingTitle": "Feeling overwhelmed?\nLet's untangle it together.",
+  "homeGroundingSubtitle": "3 simple steps to help soothe your mind 🌸",
+  "homeGroundingCta": "Start untangling thoughts →",
+
+  "homeMoodWeekTitle": "this week's mood",
+  "homeMoodSeeAll": "see all",
+  "homeRecentTitle": "recent entries",
+
+  "homeEmptyState": "No entries yet today. That's okay — Miu is still here 🤍",
+
+  "step1Badge": "☁️ Step 1 · Recognizing Feelings",
+  "step1Title": "What's on your mind?",
+  "step1Subtitle": "Just pour it all out, no need to be tidy 🤍",
+  "step1MoodLabel": "🎨 if you could summarize it in one word?",
+  "step1InputPrompt": "✍️ free writing",
+  "step1InputPlaceholder": "I feel... maybe because... and it makes me...",
+  "step1Cta": "on to the facts → 🔍",
+  "step1EmptyFeelingError": "Pour out a little bit of your feelings first 🤍",
+
+  "moodAnxious": "anxious",
+  "moodSad": "sad",
+  "moodAngry": "angry",
+  "moodEmpty": "empty",
+  "moodWorried": "worried",
+  "moodTired": "tired",
+  "moodCalm": "calm",
+  "moodHappy": "happy",
+
+  "step2Badge": "⚓ Step 2 · Seeing Reality",
+  "step2Title": "Okay, now what are the facts?",
+  "step2Subtitle": "Let's look at what actually happened, as it is 🔍",
+  "step2FeelingRecapLabel": "☁️ what you felt earlier:",
+  "step2InputPrompt": "📌 facts that occurred",
+  "step2InputPlaceholder": "What actually happened was...",
+  "step2TagLabel": "🏷️ trigger category (pick max. 3)",
+  "step2Cta": "See the contrast → ⚖️",
+  "step2MaxTagError": "You can only select up to 3 tags.",
+  "step2EmptyFactError": "Write down the facts first 🤍",
+
+  "tagWork": "work",
+  "tagFamily": "family",
+  "tagFriendship": "friendship",
+  "tagHealth": "health",
+  "tagFinancial": "financial",
+  "tagOverthinking": "overthinking",
+  "tagBurnout": "burnout",
+  "tagRandom": "random",
+
+  "step3Badge": "⚖️ Step 3 · Clearing the Fog",
+  "step3Title": "Let's see both sides 🤍",
+  "step3Subtitle": "There is nothing wrong with how you feel. Sometimes our minds exaggerate things—let's take a closer look together.",
+  "step3FeelingLabel": "☁️ what you felt",
+  "step3FactLabel": "📌 current reality",
+  "step3TruthLabel": "🔮 heart's honesty",
+  "step3TruthQuestion": "Looking at the facts, is your anxious thought actually supported by reality?",
+  "step3TruthPrompt": "after seeing the facts,\nwas that feeling based on real evidence?",
+  "truthOptionYes": "Yes, there is a real problem to address",
+  "truthOptionNo": "No, it's just my fear talking",
+  "truthOptionMaybe": "Maybe, I don't have the full story yet",
+  "step3ReframePrompt": "A KINDIER PERSPECTIVE",
+  "step3ReframeHint": "Re-write that thought into something more supportive for yourself...",
+  "step3CtaPrimary": "Take a breath & save your story 🤍",
+  "step3CtaSecondary": "Create a soothing note for yourself ✍️",
+  "step3EmptyReframeError": "Write a kind message for yourself first 🤍",
+  "poetryLine1": "The gray clouds will slowly drift away,",
+  "poetryLine2": "Just like how you feel today.",
+  "poetryLine3": "Breathe.",
+
+  "completionTitle": "take a breath.\nyou did great today.",
+  "completionSubtitle": "your story is safely stored.",
+  "completionStreak": "a little note for you:",
+  "completionCta": "back to home 🏠",
+
+  "journalTitle": "your journal 📖",
+  "journalSubtitle": "all your stories are safely stored here",
+  "journalSearchHint": "search entries...",
+  "journalEmptyState": "No entries yet.\nStart your first Grounding Bridge session 🌸",
+
+  "insightTitle": "your insights 📊",
+  "insightSubtitle": "based on data you've entered yourself",
+  "insightStreakLabel": "🔥 streak",
+  "insightStreakValue": "{count} days in a row",
+  "@insightStreakValue": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "insightStreakRecord": "your best: {count} days 🏆",
+  "@insightStreakRecord": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "insightTriggerLabel": "📊 this month's emotional triggers",
+  "insightMoodLabel": "😌 most frequent mood this week",
+  "insightEmptyMood": "No data this week 🤍",
+  "insightMoodMessage": "Don't push yourself too hard,\nrest if you're tired.",
+  "insightEmptyData": "Not enough data yet.",
+  "insightTimes": "{count} times",
+  "@insightTimes": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "insightGraphMessage": "Miu intentionally skipped the graphs.\nSo you can focus on feelings, not numbers. 🌸",
+
+  "profileTitle": "profile",
+  "profileMemberSince": "member since {date} · {count} entries",
+  "@profileMemberSince": {
+    "placeholders": {
+      "date": { "type": "String" },
+      "count": { "type": "int" }
+    }
+  },
+  "profileEditProfile": "edit profile",
+  "profileEditProfileSub": "name, photo, preferences",
+  "profilePrivacy": "privacy & security",
+  "profilePrivacySub": "PIN, backup, delete data",
+  "profileReminder": "daily reminder",
+  "profileReminderSub": "set journal notification",
+  "profileKindWords": "manage kind words",
+  "profileKindWordsSub": "edit your daily affirmations",
+  "profileTheme": "theme & display",
+  "profileThemeSub": "colors, font, icons",
+  "profileLanguage": "language",
+  "profileLanguageSub": "English / Indonesian",
+  "profileCallMe": "Call me:",
+  "profileNameHint": "Your nickname...",
+  "profileSaveName": "Save",
+  "profileNameSaved": "Name saved successfully! 🤍",
+  "profileSettingsSection": "SETTINGS",
+
+  "languageScreenTitle": "Language",
+  "languageOptionEn": "English",
+  "languageOptionId": "Indonesian",
+  "languageSystemDefault": "Follow device language",
+
+  "kindWordsCategoryValidation": "✨ Validation & Calm",
+  "kindWordsCategoryGrounding": "⚓ Grounding (Reality)",
+  "kindWordsCategoryWarmth": "🐱 Warm Greetings",
+  "kindWordsDefaultBadge": "default",
+  "kindWordsAddButton": "+ add your own",
+  "kindWordsAddTitle": "New Kind Word",
+  "kindWordsAddHint": "Write something kind for yourself...",
+  "kindWordsAddCta": "save this ✨",
+  "kindWordsDeleteConfirm": "Delete this kind word?",
+  "kindWordsEmptyCustom": "No custom kind words yet.\nTap + to add your first one 🌸",
+
+  "notifKindWordsTitle": "Miu has something for you 🤍",
+
+  "loadingDefault": "Miu is listening, hang on...",
+  "errorDefault": "Oops, something went wrong. Please try again.",
+  "emptyDefault": "Nothing here yet."
+}
